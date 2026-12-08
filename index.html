@@ -62,6 +62,9 @@
               <h2 class="panel-title" id="activeTitleHeading">Street Fighter III: 3rd Strike</h2>
             </div>
             <div class="panel-head-actions">
+              <button type="button" class="rule-btn xray-btn" id="xrayToggleBtn" aria-pressed="false" title="Toggle live hitbox &amp; input X-Ray view (X)">
+                ⊞ X-Ray
+              </button>
               <button type="button" class="rule-btn" id="swapNowBtn" title="Switch between 3rd Strike and Puzzle Fighter (Tab)">
                 ⇄ Switch Game
               </button>
@@ -84,6 +87,16 @@
               muted
             ></video>
             <video
+              id="video-sf3-xray"
+              class="stage-video"
+              src="./assets/sf3_xray_showcase.mp4"
+              poster="./assets/sf3_xray_poster.jpg"
+              playsinline
+              preload="auto"
+              loop
+              muted
+            ></video>
+            <video
               id="video-spf2tu"
               class="stage-video"
               src="./assets/spf2tu_showcase.mp4"
@@ -98,6 +111,7 @@
             <div class="fs-overlay" id="fsOverlay" aria-label="Fullscreen controls">
               <div class="fs-bar">
                 <button type="button" class="fs-btn fs-btn-primary" id="fsPlayBtn">❚❚</button>
+                <button type="button" class="fs-btn" id="fsXrayBtn">⊞ X-Ray</button>
                 <button type="button" class="fs-btn" id="fsSwapBtn">⇄ Switch Game</button>
                 <button type="button" class="fs-btn" id="fsMusicBtn">♪ Next Song</button>
                 <button type="button" class="fs-btn" id="fsMuteBtn">🔊</button>
@@ -258,6 +272,7 @@
       <span><strong>DayCade</strong> · Zero ROMs Distributed</span>
       <div class="footer-keys">
         <span><kbd>Space</kbd> Play</span>
+        <span><kbd>X</kbd> X-Ray</span>
         <span><kbd>F</kbd> Fullscreen</span>
         <span><kbd>Tab</kbd> Switch Game</span>
         <span><kbd>S</kbd> Next Song</span>

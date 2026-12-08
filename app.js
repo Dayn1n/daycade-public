@@ -23,6 +23,11 @@ const TITLES = {
       { time: 29.5, label: '12-Hit K.O.', intent: 'BRAIN: OPTIMAL_PUNISH → HANDS: SHIPPU K.O.' },
       { time: 37.5, label: '0.35× Slow-Mo', intent: 'DETERMINISTIC 0.35× FRAME BREAKDOWN' },
     ],
+    xrayChapters: [
+      { time: 0.0, label: 'Evo #37 X-Ray', intent: 'X-RAY · LIVE ROM HITBOXES + 60HZ PARRY TAPE' },
+      { time: 9.0, label: 'Boss AI Mirror', intent: 'X-RAY · LIVE sfiii3ws_latest KEN vs CHUN-LI' },
+      { time: 25.0, label: 'Parry War', intent: 'X-RAY · MULTI-HIT PARRY EXCHANGE + FRAME ADV' },
+    ],
   },
   spf2tu: {
     id: 'spf2tu',
@@ -148,6 +153,7 @@ function fmtShortTime(sec) {
 class DayCadeShowcaseApp {
   constructor() {
     this.activeTitleId = 'sf3';
+    this.sf3Xray = false;
     this.syncSwap = false;
     this.explainMode = 'normie';
     this.activeProfileId = 'inhuman';
@@ -162,9 +168,11 @@ class DayCadeShowcaseApp {
     this.viewportWrap = document.getElementById('viewportWrap');
     this.videos = {
       sf3: document.getElementById('video-sf3'),
+      'sf3-xray': document.getElementById('video-sf3-xray'),
       spf2tu: document.getElementById('video-spf2tu'),
     };
     this.audio.attachVideo('sf3', this.videos.sf3);
+    this.audio.attachVideo('sf3-xray', this.videos['sf3-xray']);
     this.audio.attachVideo('spf2tu', this.videos.spf2tu);
 
     this.eqCanvas = document.getElementById('eqCanvas');
@@ -211,6 +219,11 @@ class DayCadeShowcaseApp {
       });
     });
 
+    document.getElementById('xrayToggleBtn')?.addEventListener('click', () => this.toggleXray());
+    document.getElementById('fsXrayBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.toggleXray();
+    });
     document.getElementById('swapNowBtn')?.addEventListener('click', () => {
       this.switchTitle(this.activeTitleId === 'sf3' ? 'spf2tu' : 'sf3');
     });
@@ -369,6 +382,9 @@ class DayCadeShowcaseApp {
       } else if (e.key === 'f' || e.key === 'F') {
         e.preventDefault();
         this.toggleFullscreen();
+      } else if (e.key === 'x' || e.key === 'X') {
+        e.preventDefault();
+        if (this.activeTitleId === 'sf3') this.toggleXray();
       } else if (e.key === 'Escape' && this.pseudoFullscreen) {
         this.exitFullscreen();
       } else if (e.code === 'Tab') {
@@ -459,8 +475,45 @@ class DayCadeShowcaseApp {
     if (!fs) this.viewportWrap?.classList.remove('fs-ui-visible');
   }
 
+  getActiveVideoKey() {
+    if (this.activeTitleId === 'sf3' && this.sf3Xray) return 'sf3-xray';
+    return this.activeTitleId;
+  }
+
   getActiveVideo() {
-    return this.videos[this.activeTitleId];
+    return this.videos[this.getActiveVideoKey()];
+  }
+
+  getActiveChapters() {
+    const meta = TITLES[this.activeTitleId];
+    if (this.activeTitleId === 'sf3' && this.sf3Xray && meta.xrayChapters) {
+      return meta.xrayChapters;
+    }
+    return meta.chapters;
+  }
+
+  toggleXray() {
+    if (this.activeTitleId !== 'sf3') return;
+    const prevKey = this.getActiveVideoKey();
+    const prevVideo = this.videos[prevKey];
+    const wasPlaying = prevVideo ? !prevVideo.paused : false;
+    if (prevVideo) {
+      prevVideo.pause();
+      prevVideo.classList.remove('is-active');
+    }
+
+    this.sf3Xray = !this.sf3Xray;
+    const nextKey = this.getActiveVideoKey();
+    const nextVideo = this.videos[nextKey];
+    this.audio.setActiveVideo(nextKey);
+    if (nextVideo) {
+      nextVideo.playbackRate = this.playbackRate;
+      nextVideo.classList.add('is-active');
+      if (wasPlaying) nextVideo.play().catch(() => {});
+    }
+
+    this._renderTitleMeta();
+    this._updatePlayBtn();
   }
 
   async launch(initialTrackId) {
@@ -536,8 +589,9 @@ class DayCadeShowcaseApp {
     }
 
     this.activeTitleId = nextId;
-    const nextVideo = this.getActiveVideo();
-    this.audio.setActiveVideo(nextId);
+    const nextKey = this.getActiveVideoKey();
+    const nextVideo = this.videos[nextKey];
+    this.audio.setActiveVideo(nextKey);
 
     if (nextVideo) {
       nextVideo.playbackRate = this.playbackRate;
@@ -571,9 +625,29 @@ class DayCadeShowcaseApp {
 
   _renderTitleMeta() {
     const meta = TITLES[this.activeTitleId];
-    document.getElementById('activeTitleHeading').textContent = meta.name;
+    const isSf3 = this.activeTitleId === 'sf3';
+    const xrayOn = isSf3 && this.sf3Xray;
+    document.getElementById('activeTitleHeading').textContent = xrayOn
+      ? `${meta.name} — X-Ray`
+      : meta.name;
     document.getElementById('hudModelTag').textContent = meta.modelTag;
     document.getElementById('dossierTitle').textContent = meta.statsLabel;
+
+    // Show X-Ray toggle only on 3rd Strike
+    const xBtn = document.getElementById('xrayToggleBtn');
+    const fsXBtn = document.getElementById('fsXrayBtn');
+    if (xBtn) {
+      xBtn.hidden = !isSf3;
+      xBtn.classList.toggle('is-active', xrayOn);
+      xBtn.setAttribute('aria-pressed', xrayOn ? 'true' : 'false');
+      xBtn.textContent = xrayOn ? '⊞ X-Ray: ON' : '⊞ X-Ray';
+    }
+    if (fsXBtn) {
+      fsXBtn.hidden = !isSf3;
+      fsXBtn.classList.toggle('is-active', xrayOn);
+      fsXBtn.textContent = xrayOn ? '⊞ X-Ray: ON' : '⊞ X-Ray';
+    }
+
     this._updateFsStatus();
 
     const statsEl = document.getElementById('dossierStats');
@@ -592,7 +666,8 @@ class DayCadeShowcaseApp {
     statsEl.replaceChildren(...statNodes);
 
     const chapRow = document.getElementById('chaptersRow');
-    const chapNodes = meta.chapters.map((ch, idx) => {
+    const chapters = this.getActiveChapters();
+    const chapNodes = chapters.map((ch, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chapter-pill';
@@ -630,7 +705,8 @@ class DayCadeShowcaseApp {
     if (!el) return;
     const meta = TITLES[this.activeTitleId];
     const st = this.audio.getState();
-    el.textContent = `${meta.name} · ♪ ${st.track.shortTitle || st.track.title}`;
+    const suffix = this.activeTitleId === 'sf3' && this.sf3Xray ? ' [X-RAY]' : '';
+    el.textContent = `${meta.name}${suffix} · ♪ ${st.track.shortTitle || st.track.title}`;
   }
 
   _renderTracks() {
@@ -791,13 +867,14 @@ class DayCadeShowcaseApp {
       if (sc) sc.value = String(Math.round((cur / dur) * 1000));
     }
 
+    const chapters = this.getActiveChapters();
     let activeIdx = 0;
-    for (let i = 0; i < meta.chapters.length; i += 1) {
-      if (cur >= meta.chapters[i].time - 0.15) activeIdx = i;
+    for (let i = 0; i < chapters.length; i += 1) {
+      if (cur >= chapters[i].time - 0.15) activeIdx = i;
     }
     const intentPill = document.getElementById('hudIntentPill');
-    if (intentPill) {
-      intentPill.textContent = this.launched ? meta.chapters[activeIdx].intent : 'READY';
+    if (intentPill && chapters[activeIdx]) {
+      intentPill.textContent = this.launched ? chapters[activeIdx].intent : 'READY';
     }
     document.querySelectorAll('.chapter-pill').forEach((el) => {
       el.classList.toggle('is-active', Number(el.dataset.chapIdx) === activeIdx);

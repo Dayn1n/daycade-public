@@ -228,6 +228,13 @@ summary:focus-visible {
   background: var(--bg-elev);
 }
 
+.xray-btn.is-active,
+.fs-btn.is-active {
+  background: var(--accent-cool);
+  color: #061018;
+  border-color: var(--accent-cool);
+}
+
 .primary-btn {
   display: inline-flex;
   align-items: center;
