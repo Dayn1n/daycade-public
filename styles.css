@@ -898,6 +898,13 @@ summary:focus-visible {
   font-weight: 800;
 }
 
+.arch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .mode-toggle {
   display: inline-flex;
   border: 1px solid var(--rule-strong);

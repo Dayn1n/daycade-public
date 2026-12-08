@@ -76,99 +76,200 @@ const TITLES = {
     chapters: [
       { time: 0.0, label: 'Ken vs Chun-Li', intent: 'AI VS AI · SF3 INHUMAN MIRROR · sfiii3ws_latest' },
       { time: 35.0, label: 'Ken vs Ryu', intent: 'AI VS AI · INHUMAN KEN vs TOURNAMENT RYU' },
-      { time: 70.0, label: 'Evo #37 Parry', intent: 'SPECIALIST · 60HZ 15-HIT DAIGO PARRY + K.O.' },
-      { time: 79.0, label: 'Puzzle AI vs AI', intent: 'AI VS AI · HYBRID LSTM vs 2-PLY SOLVER' },
+      { time: 70.0, label: 'Evo #37 15-Parry K.O.', intent: 'LIVE 60HZ · 15/15 DAIGO PARRY + 12-HIT SHIPPU K.O.' },
+      { time: 83.5, label: 'Puzzle AI vs AI', intent: 'AI VS AI · HYBRID LSTM vs 2-PLY GRANDMASTER' },
     ],
   },
 };
 
-const EXPLAIN_CONTENT = {
-  normie: {
-    pipeline: [
+const EXPLAIN_BY_GAME = {
+  sf3: {
+    eyebrow: 'HOW IT WORKS · 3RD STRIKE',
+    heading: 'Brain + Robot Hands',
+    detailsSummary: 'Training Method & 4 Difficulty Profiles',
+    profileEyebrow: 'EXECUTION SPEED',
+    profileHeading: 'Same Brain, 4 Speed Profiles',
+    modes: {
+      normie: {
+        pipeline: [
+          {
+            step: '1 · READS MEMORY',
+            title: "Reads the Game's Mind, Not Pixels",
+            body: 'Instead of squinting at pixels, it reads exact positions, health, super meter, fireballs, and invisible hitboxes straight from memory—and peeks ahead to see the exact frame an attack lands.',
+            code: '',
+          },
+          {
+            step: '2 · 30 HZ BRAIN',
+            title: 'Tiny AI Picks the Game Plan',
+            body: 'A 1.5 MB neural net with short-term memory picks one of 28 clear tactics 30 times a second (poke, throw, anti-air, parry, punish, Super). Common-sense rules cross out impossible moves first.',
+            code: '',
+          },
+          {
+            step: '3 · 60 HZ HANDS',
+            title: 'Robot Hands Hit Every Input',
+            body: 'A deterministic 60 FPS execution engine converts the Brain’s call into frame-exact stick motions, parries, hit-confirms, and verified combos—running identically in Python and the browser.',
+            code: '',
+          },
+        ],
+        trainingTitle: 'Time-Travel Drills + Fight Club',
+        trainingSteps: [
+          ['Time-Travel Practice: ', 'Paused tense moments, tested 8 choices in parallel, and taught the AI whichever move actually won the exchange.'],
+          ['Training-Only Coach: ', 'Used a bigger judge network during practice to learn faster, then threw it away on export so the shipped brain stays 1.5 MB.'],
+          ['Fight Club League: ', 'Trained against the arcade CPU, copies of itself, older versions, and 5 custom cheese bots (parry baiters, fireball spammers, throw traps).'],
+          ['Banned Villain Bot: ', 'Trained an exploiter bot purely to find holes in our AI, made our AI patch those holes, and locked the villain out from ever shipping.'],
+        ],
+      },
+      spec: {
+        pipeline: [
+          {
+            step: '01 · ADAPTER',
+            title: 'SFIII3WSAdapter (192-dim)',
+            body: 'Batched CPS-3 RAM + ROM reads decode 4-box hurtbox/hitbox geometry, 80-slot projectile pool TTC, 20-char + 3-SA one-hots, parry cooldowns, opponent habit EMAs, and a 24-step ROM animation oracle.',
+            code: 'obs=192 | _walk_anim_oracle -> startup, active, recovery, next_hit_eta',
+          },
+          {
+            step: '02 · POLICY',
+            title: 'Asymmetric Actor-Critic LSTM',
+            body: 'Exported actor is 192→192→192→LSTM(192)→Discrete(28) (375,196 f32 params) with -1e8 kinematic action masking. Training uses a decoupled 256-unit critic stripped at export.',
+            code: 'packed=[obs_192, mask_28, flag_1] | KL(pi_ref || pi_theta)',
+          },
+          {
+            step: '03 · EXEC CORE',
+            title: '60 Hz SF3ExecutionCore',
+            body: 'Int32Array(128) rollback snapshots + Mulberry32 PRNG mirrored 1:1 in JS: universal 19-char multi-hit parry, 1f-neutral Red Parry, Air-Parry land-cancel punish, and beam-searched routes.',
+            code: '14/14 gates | 12/12 1CC | 15/15 Evo #37 12-hit K.O.',
+          },
+        ],
+        trainingTitle: 'Counterfactual Rollback DAgger → KL-Anchored PFSP PPO',
+        trainingSteps: [
+          ['Stage 0 (Counterfactual DAgger): ', '12 parallel native FBNeo workers fork 1.91 MB opt_mode savestates on key frames, roll out 8 legal intents for 7 steps, and mine Q-targets to build frozen pi_ref.'],
+          ['Stage 1 (KL Bootcamp): ', '3-state masked PPO with 2-epoch critic warmup vs CPU, sparring, pro_punish, V2 ref, and 5 adversarial Human-Killer bots.'],
+          ['Stage 2–3 (Self-Play + Exploiter): ', '70/30 live mirror + PFSP historical mains, followed by a hard-banned Exploiter sparring branch and Main response.'],
+          ['Stage 4 (Clinical Lock): ', 'Zero/low-shaping lock (sfiii3ws_latest) plus standalone 60 Hz Evo #37 Daigo LSTM (10/10 15-parry 12-hit Shippu K.O.s).'],
+        ],
+      },
+    },
+    profiles: [
       {
-        step: '1 · READS MEMORY',
-        title: "Reads the Game's Mind, Not Pixels",
-        body: 'Instead of squinting at pixels, it reads exact positions, health, super meter, fireballs, and invisible hitboxes straight from memory—and peeks ahead to see the exact frame an attack lands.',
-        code: '',
+        id: 'inhuman',
+        label: 'Inhuman',
+        summary: 'Zero-frame cold reaction, 100% universal multi-hit parries, 1-pixel footsies spacing, and frame-1 max punishes.',
+        metrics: ['0f Reaction', '100% Parry', '100% Throw Tech'],
       },
       {
-        step: '2 · 30 HZ BRAIN',
-        title: 'Tiny AI Picks the Game Plan',
-        body: 'A 1.5 MB neural net with short-term memory picks one of 28 clear tactics 30 times a second (poke, throw, anti-air, parry, punish, Super). Common-sense rules cross out impossible moves first.',
-        code: '',
+        id: 'cracked',
+        label: 'Cracked',
+        summary: 'Arcade boss feel: 0f cold reaction and near-perfect medium/heavy & super parries without 1-pixel micro-dancing.',
+        metrics: ['0f Reaction', '92–100% Parry', '100% Throw Tech'],
       },
       {
-        step: '3 · 60 HZ HANDS',
-        title: 'Robot Hands Hit Every Input',
-        body: 'A deterministic 60 FPS execution engine converts the Brain’s call into frame-exact stick motions, parries, hit-confirms, and verified combos—running identically in Python and the browser.',
-        code: '',
+        id: 'tournament',
+        label: 'Tournament',
+        summary: 'Evo Top-8 champion tuning: 2-frame delay, realistic light-poke parry rates (24%), sharp jump/super parries (95%).',
+        metrics: ['2f Reaction', '24–95% Parry', '90% HK Suite WR'],
       },
-    ],
-    trainingTitle: 'Time-Travel Drills + Fight Club',
-    trainingSteps: [
-      ['Time-Travel Practice: ', 'Paused tense moments, tested 8 choices in parallel, and taught the AI whichever move actually won the exchange.'],
-      ['Training-Only Coach: ', 'Used a bigger judge network during practice to learn faster, then threw it away on export so the shipped brain stays 1.5 MB.'],
-      ['Fight Club League: ', 'Trained against the arcade CPU, copies of itself, older versions, and 5 custom cheese bots (parry baiters, fireball spammers, throw traps).'],
-      ['Banned Villain Bot: ', 'Trained an exploiter bot purely to find holes in our AI, made our AI patch those holes, and locked the villain out from ever shipping.'],
+      {
+        id: 'human_like',
+        label: 'Human-Like',
+        summary: 'Relaxed sparring partner: 8-frame reaction delay, jittered parry windows, and occasional missed hit-confirms.',
+        metrics: ['8f Reaction', '8–65% Parry', '55% Throw Tech'],
+      },
     ],
   },
-  spec: {
-    pipeline: [
+  spf2tu: {
+    eyebrow: 'HOW IT WORKS · PUZZLE FIGHTER',
+    heading: '2-Ply Physics Solver + Neural Intuition',
+    detailsSummary: 'Training Method & 4 Puzzle Fighter Instincts',
+    profileEyebrow: 'SOLVER + NEURAL PRIORITIES',
+    profileHeading: '4 Core Puzzle Fighter Instincts',
+    modes: {
+      normie: {
+        pipeline: [
+          {
+            step: '1 · READS BOTH BOARDS',
+            title: 'Sees Every Gem & Countdown Live',
+            body: 'Instead of reading pixels, it reads both 6×13 gem boards directly from arcade RAM—normal gems, giant fused Power Gems, Crash Gems, Rainbow Diamonds, countdown timers, incoming garbage, and the Next piece.',
+            code: '',
+          },
+          {
+            step: '2 · LOOKAHEAD + BRAIN',
+            title: 'Simulates 2 Moves Ahead, Then Adds Instinct',
+            body: 'A fast physics simulator tests every legal drop spot for the current pair AND the Next preview pair to calculate chains and damage. Then a 912 KB neural net with memory nudges the choice—deciding when to build bigger vs. cash out early.',
+            code: '',
+          },
+          {
+            step: '3 · 60 HZ DROPPER',
+            title: 'Zero-Mistake 60 FPS Placement',
+            body: 'Once the exact column and rotation are chosen, a deterministic 60 Hz controller rotates, slides around tall stacks, and fast-drops the pair cleanly—never accidentally sealing Column 3 or wasting a Rainbow Diamond on the floor.',
+            code: '',
+          },
+        ],
+        trainingTitle: 'Physics Engine + 12-Worker League PPO',
+        trainingSteps: [
+          ['Exact Gem Physics First: ', 'Built an exact forward physics simulator of Puzzle Fighter gravity, ≥2×2 Power Gem fusion, multi-step chains, and garbage offsets so the AI never hallucinates illegal drops.'],
+          ['Champion Solver Baseline: ', 'Tuned 30+ board weights (Column-3 survival, valley building, Diamond discipline, lethal spikes) to create a Grandmaster-level 2-ply lookahead baseline.'],
+          ['Neural Residual Over Solver: ', 'Instead of making a neural net relearn basic gravity from scratch, we trained a 912 KB LSTM to add a learned strategic nudge on top of the 2-ply solver scores.'],
+          ['12-Worker Fight Club: ', 'Trained across 12 live native CPS-2 emulators against the Arcade CPU, 1-ply solvers, Grandmaster bots, and randomized-style masters—reaching 100% win rate vs. Grandmaster and 9/9 Arcade 1CC.'],
+        ],
+      },
+      spec: {
+        pipeline: [
+          {
+            step: '01 · ADAPTER',
+            title: 'SPF2TUAdapter (600-dim)',
+            body: 'Decodes both 6×13 big-endian CPS-2 board buffers (0x00FFAB00 / 0x00FFAD00) into cell types (Normal, Crash, Power, Counter+countdown, Diamond), active/next pairs, col-3 danger height, and incoming counters.',
+            code: 'obs=600 | 16-bit cell decode -> kind, color(1..4), countdown',
+          },
+          {
+            step: '02 · HYBRID BRAIN',
+            title: '2-Ply Beam Search + LSTM Residual',
+            body: 'score_all_placements evaluates reachable Discrete(24) (col×rot) placements across 2 plies (beam=10, chain mults 1×..11×). Exported 912 KB LSTM (600→128→128→LSTM(128)→24, 228k params) adds 0.75-weight residual logits.',
+            code: 'logits = prior_2ply + 0.75 * lstm_residual | valid_mask[24]',
+          },
+          {
+            step: '03 · EXEC CORE',
+            title: '60 Hz SPF2TUPlacementExecutor',
+            body: 'Locks one target (col, rot) per spawned pair with path-reachability verification and soft-drop timing, running 1:1 identically in Python and browser JS with zero missed inputs.',
+            code: '100% vs GM Solver | 9/9 Arcade 1CC | 287,440 Final Score',
+          },
+        ],
+        trainingTitle: 'Tuned 2-Ply Prior → 12-Worker Residual PPO (train_spf2tu_v3)',
+        trainingSteps: [
+          ['Stage 0 (Forward Sim & Weights): ', 'Exact 6×13 gravity, maximal ≥2×2 Power Gem fusion, chain cascade simulator, and tuned Blend_BN_G1_50 champion weights (47/48 Normal+Hard, 6/6 Diamond IQ).'],
+          ['Stage 1 (Action Space Collapse): ', 'Collapsed frame-by-frame button mashing into Discrete(24) legal (col×rot) placement decisions, eliminating wasted exploration on invalid paths.'],
+          ['Stage 2 (Residual PPO League): ', '12 parallel NativeFBNeoCore workers with 0–45f spawn jitter train the LSTM residual against Arcade CPU, 1-ply Solver, Grandmaster, and perturbed-weight Master variants.'],
+          ['Stage 3 (Web Export): ', 'Exported deterministic 912 KB float32 binary (spf2tu_latest.bin) achieving 1.00 train vs. GM win rate and zero-loss 9-stage Arcade 1CC clear.'],
+        ],
+      },
+    },
+    profiles: [
       {
-        step: '01 · ADAPTER',
-        title: 'SFIII3WSAdapter (192-dim)',
-        body: 'Batched CPS-3 RAM + ROM reads decode 4-box hurtbox/hitbox geometry, 80-slot projectile pool TTC, 20-char + 3-SA one-hots, parry cooldowns, opponent habit EMAs, and a 24-step ROM animation oracle.',
-        code: 'obs=192 | _walk_anim_oracle -> startup, active, recovery, next_hit_eta',
+        id: 'col3',
+        label: 'Col-3 Survival',
+        summary: 'In Puzzle Fighter you lose the instant Column 3 fills up. Heavy quadratic penalties keep Column 3 carved into a safe valley while building stacks on the wings.',
+        metrics: ['Col-3 Danger Guard', 'Valley Bonus', 'Spire Penalty'],
       },
       {
-        step: '02 · POLICY',
-        title: 'Asymmetric Actor-Critic LSTM',
-        body: 'Exported actor is 192→192→192→LSTM(192)→Discrete(28) (375,196 f32 params) with -1e8 kinematic action masking. Training uses a decoupled 256-unit critic stripped at export.',
-        code: 'packed=[obs_192, mask_28, flag_1] | KL(pi_ref || pi_theta)',
+        id: 'power_gems',
+        label: 'Power Gems',
+        summary: 'Fuses same-color blocks into massive ≥2×2 Power Gems without hoarding forever—penalizes burying Power Gems under mismatched colors or unready counters.',
+        metrics: ['≥2×2 Fusion', 'Area^1.42 Scaling', 'Anti-Hoard Cap'],
       },
       {
-        step: '03 · EXEC CORE',
-        title: '60 Hz SF3ExecutionCore',
-        body: 'Int32Array(128) rollback snapshots + Mulberry32 PRNG mirrored 1:1 in JS: universal 19-char multi-hit parry, 1f-neutral Red Parry, Air-Parry land-cancel punish, and beam-searched routes.',
-        code: '14/14 gates | 3/3 Diff-8 1CC | 82.3% punish | 21.7% whiff',
+        id: 'offset',
+        label: 'Counter Offset',
+        summary: 'Tracks opponent stack height and your exact incoming garbage counter queue, deciding whether to counter-cancel incoming rocks now or spike for an instant K.O.',
+        metrics: ['Lethal Detection', 'Garbage Offset', 'Chain 1×→11×'],
       },
-    ],
-    trainingTitle: 'Counterfactual Rollback DAgger → KL-Anchored PFSP PPO',
-    trainingSteps: [
-      ['Stage 0 (Counterfactual DAgger): ', '12 parallel native FBNeo workers fork 1.91 MB opt_mode savestates on key frames, roll out 8 legal intents for 7 steps, and mine Q-targets to build frozen pi_ref.'],
-      ['Stage 1 (KL Bootcamp): ', '3-state masked PPO with 2-epoch critic warmup vs CPU, sparring, pro_punish, V2 ref, and 5 adversarial Human-Killer bots.'],
-      ['Stage 2–3 (Self-Play + Exploiter): ', '70/30 live mirror + PFSP historical mains, followed by a hard-banned Exploiter sparring branch and Main response.'],
-      ['Stage 4 (Clinical Lock): ', 'Zero/low-shaping lock (sfiii3ws_latest) plus standalone 60 Hz Evo #37 Daigo LSTM (10/10 15-parry KOs) and 60 Hz Puzzle Fighter 2-ply hybrid.'],
+      {
+        id: 'diamond',
+        label: 'Diamond IQ',
+        summary: 'Rainbow Diamonds erase every gem of one color on the board. Strict penalties (-650) stop floor-wasting Diamonds and steer them onto high-value counter clusters.',
+        metrics: ['0 Floor Wastes', 'Counter Wipe', 'Power-Safe Targeting'],
+      },
     ],
   },
 };
-
-const EXEC_PROFILES = [
-  {
-    id: 'inhuman',
-    label: 'Inhuman',
-    summary: 'Zero-frame cold reaction, 100% universal multi-hit parries, 1-pixel footsies spacing, and frame-1 max punishes.',
-    metrics: ['0f Reaction', '100% Parry', '100% Throw Tech'],
-  },
-  {
-    id: 'cracked',
-    label: 'Cracked',
-    summary: 'Arcade boss feel: 0f cold reaction and near-perfect medium/heavy & super parries without 1-pixel micro-dancing.',
-    metrics: ['0f Reaction', '92–100% Parry', '100% Throw Tech'],
-  },
-  {
-    id: 'tournament',
-    label: 'Tournament',
-    summary: 'Evo Top-8 champion tuning: 2-frame delay, realistic light-poke parry rates (24%), sharp jump/super parries (95%).',
-    metrics: ['2f Reaction', '24–95% Parry', '90% HK Suite WR'],
-  },
-  {
-    id: 'human_like',
-    label: 'Human-Like',
-    summary: 'Relaxed sparring partner: 8-frame reaction delay, jittered parry windows, and occasional missed hit-confirms.',
-    metrics: ['8f Reaction', '8–65% Parry', '55% Throw Tech'],
-  },
-];
 
 const THEMES = [
   { id: 'dark', label: 'Dark' },
@@ -187,8 +288,9 @@ class DayCadeShowcaseApp {
     this.activeTitleId = 'sf3';
     this.sf3Xray = false;
     this.syncSwap = false;
+    this.explainGame = 'sf3';
     this.explainMode = 'normie';
-    this.activeProfileId = 'inhuman';
+    this.activeProfileByGame = { sf3: 'inhuman', spf2tu: 'col3' };
     this.themeIdx = 0;
     this.launched = false;
     this.playbackRate = 1.0;
@@ -394,7 +496,13 @@ class DayCadeShowcaseApp {
       }
     });
 
-    // Explain mode toggle
+    // Explain game & mode toggles
+    document.querySelectorAll('[data-explain-game]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.setExplainGame(btn.getAttribute('data-explain-game') || 'sf3');
+      });
+    });
+
     document.querySelectorAll('[data-explain-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.explainMode = btn.getAttribute('data-explain-mode') || 'normie';
@@ -556,6 +664,21 @@ class DayCadeShowcaseApp {
 
     this._renderTitleMeta();
     this._updatePlayBtn();
+    if (nextId === 'sf3' || nextId === 'spf2tu') {
+      this.setExplainGame(nextId);
+    }
+  }
+
+  setExplainGame(gameId) {
+    if (!EXPLAIN_BY_GAME[gameId]) return;
+    this.explainGame = gameId;
+    document.querySelectorAll('[data-explain-game]').forEach((b) => {
+      const active = b.getAttribute('data-explain-game') === gameId;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    this._renderExplain();
+    this._renderProfiles();
   }
 
   async launch(initialTrackId) {
@@ -660,6 +783,21 @@ class DayCadeShowcaseApp {
 
     this._renderTitleMeta();
     this._updatePlayBtn();
+    if (nextId === 'sf3' || nextId === 'spf2tu') {
+      this.setExplainGame(nextId);
+    }
+  }
+
+  setExplainGame(gameId) {
+    if (!EXPLAIN_BY_GAME[gameId]) return;
+    this.explainGame = gameId;
+    document.querySelectorAll('[data-explain-game]').forEach((b) => {
+      const active = b.getAttribute('data-explain-game') === gameId;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    this._renderExplain();
+    this._renderProfiles();
   }
 
   _updatePlayBtn() {
@@ -812,7 +950,15 @@ class DayCadeShowcaseApp {
   }
 
   _renderExplain() {
-    const cfg = EXPLAIN_CONTENT[this.explainMode] || EXPLAIN_CONTENT.normie;
+    const gameCfg = EXPLAIN_BY_GAME[this.explainGame] || EXPLAIN_BY_GAME.sf3;
+    const cfg = gameCfg.modes[this.explainMode] || gameCfg.modes.normie;
+    const eyebrow = document.getElementById('archEyebrow');
+    const heading = document.getElementById('archHeading');
+    const summary = document.getElementById('detailsSummary');
+    if (eyebrow) eyebrow.textContent = gameCfg.eyebrow;
+    if (heading) heading.textContent = gameCfg.heading;
+    if (summary) summary.textContent = gameCfg.detailsSummary;
+
     const grid = document.getElementById('pipelineGrid');
     const cards = cfg.pipeline.map((p) => {
       const card = document.createElement('article');
@@ -854,23 +1000,31 @@ class DayCadeShowcaseApp {
   }
 
   _renderProfiles() {
+    const gameCfg = EXPLAIN_BY_GAME[this.explainGame] || EXPLAIN_BY_GAME.sf3;
+    const profiles = gameCfg.profiles;
+    const activeId = this.activeProfileByGame[this.explainGame] || profiles[0].id;
+    const pEye = document.getElementById('profileEyebrow');
+    const pHead = document.getElementById('profileHeading');
+    if (pEye) pEye.textContent = gameCfg.profileEyebrow;
+    if (pHead) pHead.textContent = gameCfg.profileHeading;
+
     const pills = document.getElementById('profilePills');
-    const nodes = EXEC_PROFILES.map((pr) => {
+    const nodes = profiles.map((pr) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'profile-pill' + (pr.id === this.activeProfileId ? ' is-active' : '');
+      btn.className = 'profile-pill' + (pr.id === activeId ? ' is-active' : '');
       btn.textContent = pr.label;
       btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', pr.id === this.activeProfileId ? 'true' : 'false');
+      btn.setAttribute('aria-selected', pr.id === activeId ? 'true' : 'false');
       btn.addEventListener('click', () => {
-        this.activeProfileId = pr.id;
+        this.activeProfileByGame[this.explainGame] = pr.id;
         this._renderProfiles();
       });
       return btn;
     });
     pills.replaceChildren(...nodes);
 
-    const active = EXEC_PROFILES.find((p) => p.id === this.activeProfileId) || EXEC_PROFILES[0];
+    const active = profiles.find((p) => p.id === activeId) || profiles[0];
     const box = document.getElementById('profileReadout');
     const p = document.createElement('p');
     p.className = 'profile-summary';

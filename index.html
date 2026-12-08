@@ -246,23 +246,33 @@
       <section class="panel arch-panel">
         <div class="arch-header">
           <div>
-            <span class="mono-tag">HOW IT WORKS</span>
-            <h2 class="arch-heading">Brain + Robot Hands</h2>
+            <span class="mono-tag" id="archEyebrow">HOW IT WORKS · 3RD STRIKE</span>
+            <h2 class="arch-heading" id="archHeading">Brain + Robot Hands</h2>
           </div>
-          <div class="mode-toggle" role="tablist" aria-label="Explanation style">
-            <button type="button" class="mode-btn is-active" data-explain-mode="normie" role="tab" aria-selected="true">
-              Plain English
-            </button>
-            <button type="button" class="mode-btn" data-explain-mode="spec" role="tab" aria-selected="false">
-              Tech Spec
-            </button>
+          <div class="arch-controls">
+            <div class="mode-toggle" role="tablist" aria-label="Explain game">
+              <button type="button" class="mode-btn is-active" data-explain-game="sf3" role="tab" aria-selected="true">
+                3rd Strike
+              </button>
+              <button type="button" class="mode-btn" data-explain-game="spf2tu" role="tab" aria-selected="false">
+                Puzzle Fighter
+              </button>
+            </div>
+            <div class="mode-toggle" role="tablist" aria-label="Explanation style">
+              <button type="button" class="mode-btn is-active" data-explain-mode="normie" role="tab" aria-selected="true">
+                Plain English
+              </button>
+              <button type="button" class="mode-btn" data-explain-mode="spec" role="tab" aria-selected="false">
+                Tech Spec
+              </button>
+            </div>
           </div>
         </div>
 
         <div class="pipeline-grid" id="pipelineGrid"></div>
 
         <details class="deep-details">
-          <summary class="details-summary">Training Method &amp; 4 Difficulty Profiles</summary>
+          <summary class="details-summary" id="detailsSummary">Training Method &amp; 4 Difficulty Profiles</summary>
           <div class="lower-grid">
             <div class="training-box">
               <span class="mono-tag">HOW WE TRAINED IT</span>
@@ -271,9 +281,9 @@
             </div>
 
             <div class="profile-box">
-              <span class="mono-tag">EXECUTION SPEED</span>
-              <h3 class="sub-heading">Same Brain, 4 Speed Profiles</h3>
-              <div class="profile-pills" id="profilePills" role="tablist" aria-label="Execution profiles"></div>
+              <span class="mono-tag" id="profileEyebrow">EXECUTION SPEED</span>
+              <h3 class="sub-heading" id="profileHeading">Same Brain, 4 Speed Profiles</h3>
+              <div class="profile-pills" id="profilePills" role="tablist" aria-label="Architecture profiles"></div>
               <div class="profile-readout" id="profileReadout"></div>
             </div>
           </div>
