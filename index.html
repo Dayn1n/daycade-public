@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DayCade — 3rd Strike &amp; Puzzle Fighter AI Showcase</title>
-  <meta name="description" content="Interactive deterministic showcase of our Street Fighter III: 3rd Strike and Super Puzzle Fighter II Turbo arcade AI — swap games, swap original game music, and go fullscreen with zero ROMs." />
+  <title>DayCade — 3rd Strike, Puzzle Fighter &amp; AI vs AI Showcase</title>
+  <meta name="description" content="Uncut Arcade 1CC playthroughs from Fighter Select, live hitbox X-Ray, and AI vs AI showcases for Street Fighter III: 3rd Strike and Super Puzzle Fighter II Turbo — swap games, swap original arcade music, and watch fullscreen with zero ROMs." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -27,12 +27,15 @@
           </div>
         </div>
 
-        <div class="title-switcher" role="tablist" aria-label="Choose game">
+        <div class="title-switcher" role="tablist" aria-label="Choose showcase">
           <button type="button" class="tab-btn is-active" data-title-switch="sf3" role="tab" aria-selected="true">
             3rd Strike
           </button>
           <button type="button" class="tab-btn" data-title-switch="spf2tu" role="tab" aria-selected="false">
             Puzzle Fighter
+          </button>
+          <button type="button" class="tab-btn" data-title-switch="ai-vs-ai" role="tab" aria-selected="false">
+            AI vs AI
           </button>
         </div>
 
@@ -46,9 +49,9 @@
     <main class="main-stack">
       <!-- Concise Intro -->
       <section class="hero-block">
-        <h1 class="hero-title">3rd Strike &amp; Puzzle Fighter AI</h1>
+        <h1 class="hero-title">3rd Strike, Puzzle Fighter &amp; AI vs AI</h1>
         <p class="hero-sub">
-          Real gameplay from our neural arcade AIs. Switch games in real time, swap original arcade music, or watch fullscreen — zero ROMs required.
+          Full uncut Arcade clears from Fighter Select to Final Boss, live 3rd Strike hitbox X-Ray, and model-vs-model matches. Swap modes, swap original arcade music, or go fullscreen — zero ROMs required.
         </p>
       </section>
 
@@ -62,11 +65,11 @@
               <h2 class="panel-title" id="activeTitleHeading">Street Fighter III: 3rd Strike</h2>
             </div>
             <div class="panel-head-actions">
-              <button type="button" class="rule-btn xray-btn" id="xrayToggleBtn" aria-pressed="false" title="Toggle live hitbox &amp; input X-Ray view (X)">
+              <button type="button" class="rule-btn xray-btn" id="xrayToggleBtn" aria-pressed="false" title="Toggle frame-synced hitbox &amp; input X-Ray view (X)">
                 ⊞ X-Ray
               </button>
-              <button type="button" class="rule-btn" id="swapNowBtn" title="Switch between 3rd Strike and Puzzle Fighter (Tab)">
-                ⇄ Switch Game
+              <button type="button" class="rule-btn" id="swapNowBtn" title="Switch to next showcase (Tab)">
+                ⇄ Next Mode
               </button>
               <button type="button" class="primary-btn" id="fullscreenBtn" title="Watch in fullscreen (F)">
                 ⛶ Fullscreen
@@ -74,7 +77,7 @@
             </div>
           </div>
 
-          <!-- Dual Preloaded Viewport (Fullscreen Target) -->
+          <!-- Preloaded Multi-Title Viewport (Fullscreen Target) -->
           <div class="viewport-wrap" id="viewportWrap">
             <video
               id="video-sf3"
@@ -92,7 +95,7 @@
               src="./assets/sf3_xray_showcase.mp4"
               poster="./assets/sf3_xray_poster.jpg"
               playsinline
-              preload="auto"
+              preload="metadata"
               loop
               muted
             ></video>
@@ -102,7 +105,17 @@
               src="./assets/spf2tu_showcase.mp4"
               poster="./assets/spf2tu_poster.jpg"
               playsinline
-              preload="auto"
+              preload="metadata"
+              loop
+              muted
+            ></video>
+            <video
+              id="video-ai-vs-ai"
+              class="stage-video"
+              src="./assets/ai_vs_ai_showcase.mp4"
+              poster="./assets/ai_vs_ai_poster.jpg"
+              playsinline
+              preload="metadata"
               loop
               muted
             ></video>
@@ -112,7 +125,7 @@
               <div class="fs-bar">
                 <button type="button" class="fs-btn fs-btn-primary" id="fsPlayBtn">❚❚</button>
                 <button type="button" class="fs-btn" id="fsXrayBtn">⊞ X-Ray</button>
-                <button type="button" class="fs-btn" id="fsSwapBtn">⇄ Switch Game</button>
+                <button type="button" class="fs-btn" id="fsSwapBtn">⇄ Next Mode</button>
                 <button type="button" class="fs-btn" id="fsMusicBtn">♪ Next Song</button>
                 <button type="button" class="fs-btn" id="fsMuteBtn">🔊</button>
                 <span class="fs-status" id="fsStatusText">Street Fighter III: 3rd Strike</span>
@@ -125,7 +138,7 @@
               <div class="launch-card">
                 <h3 class="launch-heading">Press Play to Watch</h3>
                 <p class="launch-copy">
-                  Starts with original <strong>3rd Strike</strong> arcade music and live game SFX. Swap games, change tracks, or go fullscreen anytime.
+                  Full uncut <strong>3rd Strike</strong> 1CC from Coin-In &amp; Fighter Select through Gill, paired with original arcade music. Toggle <strong>X-Ray</strong>, switch to <strong>Puzzle Fighter</strong> or <strong>AI vs AI</strong>, or go fullscreen anytime.
                 </p>
                 <div class="launch-btns">
                   <button type="button" class="primary-btn btn-lg" id="launchPrimaryBtn">
@@ -153,7 +166,7 @@
                 step="1"
                 aria-label="Video timeline"
               />
-              <span class="mono-stat dim" id="timeReadout">00:00 / 01:07</span>
+              <span class="mono-stat dim" id="timeReadout">00:00 / 13:53</span>
               <button type="button" class="t-btn" id="toolsToggleBtn" aria-expanded="false" aria-controls="proToolsDrawer">
                 Tools ▾
               </button>

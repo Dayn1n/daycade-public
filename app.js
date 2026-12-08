@@ -3,49 +3,81 @@
 
 import { SOUNDTRACKS, ShowcaseAudioEngine } from './audio-mixer.js';
 
+const TITLE_ORDER = ['sf3', 'spf2tu', 'ai-vs-ai'];
+
 const TITLES = {
   sf3: {
     id: 'sf3',
     name: 'Street Fighter III: 3rd Strike',
-    statsLabel: '3RD STRIKE STATS',
-    modelTag: 'sfiii3ws_latest (1.50 MB) + sfiii3ws_daigo (660 KB)',
-    fps: 60,
+    statsLabel: '3RD STRIKE 1CC',
+    modelTag: 'sfiii3ws_latest (1.50 MB) · Full 12-Stage Arcade Clear from Fighter Select',
+    fps: 30,
     stats: [
-      { val: '3 / 3', key: 'Arcade Diff-8 1CC' },
-      { val: '10 / 10', key: '15-Parry Evo #37 KOs' },
-      { val: '100%', key: 'vs. CPU & Inhuman Bot' },
+      { val: '12 / 12', key: 'Full Arcade 1CC Clear' },
+      { val: '3.06M', key: 'Final Arcade Score' },
+      { val: '61+', key: 'Live Parries (Incl. Gill)' },
       { val: '1.50 MB', key: 'Browser AI Brain' },
     ],
     chapters: [
-      { time: 0.0, label: 'Intro', intent: 'CONTEXT · 1-PIXEL HP · ZERO CHIP SURVIVAL' },
-      { time: 15.2, label: '15-Hit Parry', intent: 'BRAIN: PARRY_HIGH_COMMIT → HANDS: 60Hz PARRY' },
-      { time: 26.2, label: 'Air Parry #15', intent: 'BRAIN: AIR_PARRY_15 → HANDS: FRAME-1 PUNISH' },
-      { time: 29.5, label: '12-Hit K.O.', intent: 'BRAIN: OPTIMAL_PUNISH → HANDS: SHIPPU K.O.' },
-      { time: 37.5, label: '0.35× Slow-Mo', intent: 'DETERMINISTIC 0.35× FRAME BREAKDOWN' },
-    ],
-    xrayChapters: [
-      { time: 0.0, label: 'Evo #37 X-Ray', intent: 'X-RAY · LIVE ROM HITBOXES + 60HZ PARRY TAPE' },
-      { time: 9.0, label: 'Boss AI Mirror', intent: 'X-RAY · LIVE sfiii3ws_latest KEN vs CHUN-LI' },
-      { time: 25.0, label: 'Parry War', intent: 'X-RAY · MULTI-HIT PARRY EXCHANGE + FRAME ADV' },
+      { time: 0.0, label: 'Fighter Select', intent: 'COIN-IN · PICKING KEN + SUPER ART I' },
+      { time: 16.03, label: 'S1 · Yang', intent: 'STAGE 1/12 · KEN vs YANG' },
+      { time: 78.58, label: 'S2 · Alex', intent: 'STAGE 2/12 · KEN vs ALEX' },
+      { time: 140.82, label: 'S3 · Oro', intent: 'STAGE 3/12 · KEN vs ORO' },
+      { time: 213.3, label: 'S4 · Ken', intent: 'STAGE 4/12 · KEN MIRROR MATCH' },
+      { time: 299.97, label: 'S5 · Dudley', intent: 'STAGE 5/12 · KEN vs DUDLEY' },
+      { time: 377.25, label: 'S6 · Elena', intent: 'STAGE 6/12 · KEN vs ELENA' },
+      { time: 454.87, label: 'S7 · Ryu', intent: 'STAGE 7/12 · KEN vs RYU' },
+      { time: 521.23, label: 'S8 · Sean', intent: 'STAGE 8/12 · KEN vs SEAN' },
+      { time: 574.92, label: 'S9 · Twelve', intent: 'STAGE 9/12 · KEN vs TWELVE' },
+      { time: 638.78, label: 'S10 · Makoto', intent: 'STAGE 10/12 · KEN vs MAKOTO' },
+      { time: 707.68, label: 'S11 · Urien', intent: 'STAGE 11/12 · KEN vs URIEN' },
+      { time: 778.12, label: 'Boss · Gill', intent: 'FINAL BOSS · KEN vs GILL' },
+      { time: 828.33, label: '1CC Clear!', intent: 'ARCADE 1CC COMPLETE · 12/12 WINS' },
     ],
   },
   spf2tu: {
     id: 'spf2tu',
     name: 'Super Puzzle Fighter II Turbo',
-    statsLabel: 'PUZZLE FIGHTER STATS',
-    modelTag: 'spf2tu_latest (912 KB) · 2-Ply Lookahead + LSTM',
-    fps: 60,
+    statsLabel: 'PUZZLE FIGHTER 1CC',
+    modelTag: 'spf2tu_latest (912 KB) · Full 9-Stage Arcade Clear from Fighter Select',
+    fps: 30,
     stats: [
-      { val: '8 / 8', key: 'vs. Arcade CPU' },
-      { val: '8 / 8', key: 'vs. Grandmaster' },
+      { val: '9 / 9', key: 'Full Arcade 1CC Clear' },
+      { val: '287K', key: 'Final Arcade Score' },
       { val: '912 KB', key: 'Browser AI Brain' },
       { val: '60 Hz', key: '2-Ply Chain Solver' },
     ],
     chapters: [
-      { time: 0.0, label: 'AI vs. CPU', intent: '2-PLY SOLVER + LSTM · BUILDING POWER GEMS' },
-      { time: 11.0, label: 'Crash Chain', intent: 'CRASH TRIGGER · SENDING COUNTER GEMS' },
-      { time: 22.0, label: 'AI Mirror', intent: 'HIGH-SPEED MIRROR · COUNTER-GEM DEFENSE' },
-      { time: 33.0, label: 'Late Survival', intent: '60 HZ PLACEMENT · GARBAGE CLEAR' },
+      { time: 0.0, label: 'Fighter Select', intent: 'COIN-IN · MODE SELECT · PICKING RYU' },
+      { time: 24.62, label: 'Stage 1', intent: 'STAGE 1/9 · 2-PLY + LSTM HYBRID' },
+      { time: 78.08, label: 'Stage 2', intent: 'STAGE 2/9 · BUILDING POWER GEMS' },
+      { time: 133.97, label: 'Stage 3', intent: 'STAGE 3/9 · CRASH CHAIN SURGE' },
+      { time: 208.45, label: 'Stage 4', intent: 'STAGE 4/9 · COUNTER-GEM DEFENSE' },
+      { time: 262.75, label: 'Stage 5', intent: 'STAGE 5/9 · HIGH-SPEED PLACEMENT' },
+      { time: 322.0, label: 'Stage 6', intent: 'STAGE 6/9 · CHAIN LOOKAHEAD' },
+      { time: 371.97, label: 'Stage 7', intent: 'STAGE 7/9 · GARBAGE CLEAR' },
+      { time: 427.1, label: 'Stage 8', intent: 'STAGE 8/9 · PRE-BOSS MATCH' },
+      { time: 482.55, label: 'Final Boss', intent: 'STAGE 9/9 · FINAL BOSS MATCH' },
+      { time: 534.68, label: 'Arcade Clear!', intent: '1CC COMPLETE · 9/9 WINS' },
+    ],
+  },
+  'ai-vs-ai': {
+    id: 'ai-vs-ai',
+    name: 'AI vs AI — Model Showcase',
+    statsLabel: 'AI VS AI SHOWCASE',
+    modelTag: 'sfiii3ws_latest · sfiii3ws_daigo (60Hz) · spf2tu_latest',
+    fps: 30,
+    stats: [
+      { val: '0f', key: 'Inhuman Mirror Speed' },
+      { val: '15 / 15', key: 'Evo #37 Daigo Parry' },
+      { val: '2-Ply', key: 'Puzzle AI Mirror' },
+      { val: '0', key: 'Macros or Scripts' },
+    ],
+    chapters: [
+      { time: 0.0, label: 'Ken vs Chun-Li', intent: 'AI VS AI · SF3 INHUMAN MIRROR · sfiii3ws_latest' },
+      { time: 35.0, label: 'Ken vs Ryu', intent: 'AI VS AI · INHUMAN KEN vs TOURNAMENT RYU' },
+      { time: 70.0, label: 'Evo #37 Parry', intent: 'SPECIALIST · 60HZ 15-HIT DAIGO PARRY + K.O.' },
+      { time: 79.0, label: 'Puzzle AI vs AI', intent: 'AI VS AI · HYBRID LSTM vs 2-PLY SOLVER' },
     ],
   },
 };
@@ -170,10 +202,12 @@ class DayCadeShowcaseApp {
       sf3: document.getElementById('video-sf3'),
       'sf3-xray': document.getElementById('video-sf3-xray'),
       spf2tu: document.getElementById('video-spf2tu'),
+      'ai-vs-ai': document.getElementById('video-ai-vs-ai'),
     };
     this.audio.attachVideo('sf3', this.videos.sf3);
     this.audio.attachVideo('sf3-xray', this.videos['sf3-xray']);
     this.audio.attachVideo('spf2tu', this.videos.spf2tu);
+    this.audio.attachVideo('ai-vs-ai', this.videos['ai-vs-ai']);
 
     this.eqCanvas = document.getElementById('eqCanvas');
     this.eqCtx = this.eqCanvas.getContext('2d');
@@ -225,7 +259,7 @@ class DayCadeShowcaseApp {
       this.toggleXray();
     });
     document.getElementById('swapNowBtn')?.addEventListener('click', () => {
-      this.switchTitle(this.activeTitleId === 'sf3' ? 'spf2tu' : 'sf3');
+      this.cycleTitle();
     });
 
     document.getElementById('fullscreenBtn')?.addEventListener('click', () => this.toggleFullscreen());
@@ -239,7 +273,7 @@ class DayCadeShowcaseApp {
     });
     document.getElementById('fsSwapBtn')?.addEventListener('click', (e) => {
       e.stopPropagation();
-      this.switchTitle(this.activeTitleId === 'sf3' ? 'spf2tu' : 'sf3');
+      this.cycleTitle();
     });
     document.getElementById('fsMusicBtn')?.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -389,11 +423,13 @@ class DayCadeShowcaseApp {
         this.exitFullscreen();
       } else if (e.code === 'Tab') {
         e.preventDefault();
-        this.switchTitle(this.activeTitleId === 'sf3' ? 'spf2tu' : 'sf3');
+        this.cycleTitle();
       } else if (e.key === '1') {
         this.switchTitle('sf3');
       } else if (e.key === '2') {
         this.switchTitle('spf2tu');
+      } else if (e.key === '3') {
+        this.switchTitle('ai-vs-ai');
       } else if (e.key === 's' || e.key === 'S') {
         this.audio.cycleTrack();
       } else if (e.key === 'm' || e.key === 'M') {
@@ -497,6 +533,7 @@ class DayCadeShowcaseApp {
     const prevKey = this.getActiveVideoKey();
     const prevVideo = this.videos[prevKey];
     const wasPlaying = prevVideo ? !prevVideo.paused : false;
+    const prevTime = prevVideo && Number.isFinite(prevVideo.currentTime) ? prevVideo.currentTime : 0;
     if (prevVideo) {
       prevVideo.pause();
       prevVideo.classList.remove('is-active');
@@ -508,6 +545,11 @@ class DayCadeShowcaseApp {
     this.audio.setActiveVideo(nextKey);
     if (nextVideo) {
       nextVideo.playbackRate = this.playbackRate;
+      if (Number.isFinite(nextVideo.duration) && nextVideo.duration > 0) {
+        nextVideo.currentTime = Math.min(nextVideo.duration - 0.05, prevTime);
+      } else {
+        nextVideo.currentTime = prevTime;
+      }
       nextVideo.classList.add('is-active');
       if (wasPlaying) nextVideo.play().catch(() => {});
     }
@@ -572,6 +614,12 @@ class DayCadeShowcaseApp {
     document.querySelectorAll('[data-speed]').forEach((b) => {
       b.classList.toggle('is-active', Number(b.getAttribute('data-speed')) === rate);
     });
+  }
+
+  cycleTitle() {
+    const idx = TITLE_ORDER.indexOf(this.activeTitleId);
+    const nextId = TITLE_ORDER[(idx + 1) % TITLE_ORDER.length];
+    this.switchTitle(nextId);
   }
 
   switchTitle(nextId) {

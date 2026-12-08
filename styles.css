@@ -319,6 +319,8 @@ summary:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .panel-head {
@@ -530,6 +532,8 @@ summary:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .transport-simple {
@@ -583,11 +587,14 @@ summary:focus-visible {
   color: var(--muted);
 }
 
-/* Highlight Jumps */
+/* Highlight Jumps (clean horizontal strip so 12-stage 1CC chapters stay compact) */
 .chapters-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
 }
 
 .chapter-pill {
@@ -601,6 +608,8 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .chapter-pill:hover {
@@ -1102,7 +1111,7 @@ kbd {
   .stage-grid,
   .pipeline-grid,
   .lower-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1125,9 +1134,16 @@ kbd {
     display: none;
   }
 
+  .title-switcher {
+    width: 100%;
+    order: 3;
+  }
+
   .tab-btn {
-    font-size: 0.76rem;
-    padding: 6px 10px;
+    flex: 1 1 0;
+    text-align: center;
+    font-size: 0.74rem;
+    padding: 6px 6px;
   }
 
   .panel {
@@ -1136,7 +1152,16 @@ kbd {
 
   .panel-head-actions {
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
+    gap: 6px;
+  }
+
+  .panel-head-actions .rule-btn,
+  .panel-head-actions .primary-btn {
+    flex: 1 1 auto;
+    padding: 6px 8px;
+    font-size: 0.72rem;
   }
 
   .launch-card {

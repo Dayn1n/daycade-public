@@ -1,12 +1,12 @@
-# DayCade — Deterministic Neural Arcade Showcase
+# DayCade — Interactive AI Showcase
 
-Interactive static showcase highlighting our **30 Hz Neural Brain + 60 Hz Execution Core** fighting and puzzle AI for:
+Live site: **https://dayn1n.github.io/daycade-public/**
 
-- **Street Fighter III: 3rd Strike** (`sfiii3ws_latest` 1.50 MB + `sfiii3ws_daigo` 660 KB Evo #37 specialist)
-- **Super Puzzle Fighter II Turbo** (`spf2tu_latest` 912 KB 2-ply lookahead + LSTM residual)
+Clean-room, **zero-ROM** interactive showcase of neural arcade AIs running on native CPS-3 and CPS-2 emulation:
 
-## Features
+- **Street Fighter III: 3rd Strike (Full 12-Stage Arcade 1CC)** — Uncut playthrough from Coin-In & Fighter Select (Ken) through Final Boss Gill (`12/12` wins, `3.06M` score, `61+` parries), plus a **1:1 frame-synchronized `⊞ X-Ray` view** showing live CPS-3 ROM hitboxes, hurtboxes, pushboxes, 60 Hz P1 input tape, and frame advantage.
+- **Super Puzzle Fighter II Turbo (Full 9-Stage Arcade 1CC)** — Uncut playthrough from Coin-In & Fighter Select (Ryu) through Final Boss & Arcade Clear (`9/9` wins, `287K` score) powered by a 60 Hz 2-ply chain solver + LSTM residual hybrid.
+- **AI vs AI — Model Showcase** — Model-vs-model exhibition reel featuring `sfiii3ws_latest` Inhuman Ken vs. Chun-Li mirror, Inhuman Ken vs. Tournament Ryu, the 60 Hz Evo Moment #37 15-hit Daigo Parry specialist, and a Puzzle Fighter Hybrid LSTM vs. 2-Ply Solver mirror.
+- **Real-Time Arcade Music Mixer & Fullscreen** — Swap original arcade music tracks (`Jazzy NYC '99`, `Kobu`, `Puzzle Fighter Theme`, or `Original Match Sound`) with independent Music & Game SFX sliders and a clean floating-HUD Fullscreen mode.
 
-- **Instant Real-Time Title Swap** between 3rd Strike and Puzzle Fighter footage with single-frame stepping (`-1f` / `+1f`), speed controls (`0.25×` / `0.5×` / `1×`), and deterministic chapter jumps.
-- **Real-Time Arcade QSound Music Deck** with hot-swappable stage BGM loops (*Jazzy NYC '99*, *Kobu*, *Puzzle Fighter Stage BGM*, or raw match audio) and independent Soundtrack / Match SFX volume sliders.
-- **Zero ROMs Distributed**: 100% static HTML/CSS/JS + deterministic real-engine recordings. No arcade ROMs or external CDNs are included.
+No arcade ROMs, BIOS files, model weights, or copyrighted executables are included in this repository.
