@@ -74,10 +74,11 @@ const TITLES = {
       { val: '0', key: 'Macros or Scripts' },
     ],
     chapters: [
-      { time: 0.0, label: 'Ken vs Chun-Li', intent: 'AI VS AI · SF3 INHUMAN MIRROR · sfiii3ws_latest' },
-      { time: 35.0, label: 'Ken vs Ryu', intent: 'AI VS AI · INHUMAN KEN vs TOURNAMENT RYU' },
-      { time: 70.0, label: 'Evo #37 15-Parry K.O.', intent: 'LIVE 60HZ · 15/15 DAIGO PARRY + 12-HIT SHIPPU K.O.' },
-      { time: 83.5, label: 'Puzzle AI vs AI', intent: 'AI VS AI · HYBRID LSTM vs 2-PLY GRANDMASTER' },
+      { time: 0.0, label: 'Dudley vs Makoto', intent: 'AI VS AI · FULL 2-ROUND INHUMAN MATCH · DUDLEY (SA3) vs MAKOTO (SA2)' },
+      { time: 79.0, label: 'Ken vs Chun-Li', intent: 'AI VS AI · SF3 INHUMAN MIRROR · sfiii3ws_latest' },
+      { time: 114.0, label: 'Ken vs Ryu', intent: 'AI VS AI · INHUMAN KEN vs TOURNAMENT RYU' },
+      { time: 149.0, label: 'Evo #37 15-Parry K.O.', intent: 'LIVE 60HZ · 15/15 DAIGO PARRY + 12-HIT SHIPPU K.O.' },
+      { time: 162.5, label: 'Puzzle AI vs AI', intent: 'AI VS AI · HYBRID LSTM vs 2-PLY GRANDMASTER' },
     ],
   },
 };
