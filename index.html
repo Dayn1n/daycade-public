@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DayCade — Neural Arcade Showcase (3rd Strike &amp; Puzzle Fighter)</title>
-  <meta name="description" content="Deterministic real-engine showcase of DayCade's 30 Hz Brain + 60 Hz Hands AI for Street Fighter III: 3rd Strike and Super Puzzle Fighter II Turbo — zero ROMs distributed." />
+  <title>DayCade — 3rd Strike &amp; Puzzle Fighter AI Showcase</title>
+  <meta name="description" content="Interactive deterministic showcase of our Street Fighter III: 3rd Strike and Super Puzzle Fighter II Turbo arcade AI — swap games, swap original game music, and go fullscreen with zero ROMs." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="sheet">
-    <!-- DayLabs Bell Labs × Swiss Editorial Dark Masthead -->
+    <!-- Minimal DayLabs Dark Masthead -->
     <header class="masthead">
       <div class="masthead-inner">
         <div class="lockup">
@@ -21,77 +21,57 @@
             <path d="M50 29.5 V48 C50 60 41.5 69.5 27 73.5" fill="none" stroke="currentColor" stroke-width="7.4" stroke-linecap="butt"/>
             <path d="M50 48 C50 60 58.5 69.5 73 73.5" fill="none" stroke="currentColor" stroke-width="7.4" stroke-linecap="butt"/>
           </svg>
-          <div class="wordmark-group">
-            <div class="wordmark-row">
-              <span class="wordmark">DAYCADE</span>
-              <span class="brand-tag">NEURAL ARCADE</span>
-              <span class="beat-led" id="beatDot" aria-hidden="true"></span>
-            </div>
-            <span class="wordmark-sub">Deterministic Replay Showcase · Zero ROMs Distributed</span>
+          <div class="wordmark-row">
+            <span class="wordmark">DAYCADE</span>
+            <span class="status-badge status-ok" title="Recorded directly from native emulation — no ROMs included">0 ROMS</span>
           </div>
         </div>
 
-        <div class="masthead-tools">
-          <div class="title-switcher" role="tablist" aria-label="Switch arcade title">
-            <button type="button" class="tab-btn is-active" data-title-switch="sf3" role="tab" aria-selected="true">
-              <span class="tab-hw">CPS-3</span>
-              <span>3rd Strike</span>
-            </button>
-            <button type="button" class="tab-btn" data-title-switch="spf2tu" role="tab" aria-selected="false">
-              <span class="tab-hw">CPS-2</span>
-              <span>Puzzle Fighter</span>
-            </button>
-          </div>
-
-          <span class="status-badge status-ok" title="No arcade ROMs are bundled or distributed. Footage is deterministically recorded from native emulation.">
-            0 ROMS
-          </span>
-
-          <button type="button" class="rule-btn" id="themeToggleBtn" title="Toggle Dark Ink / Light Paper">
-            <span aria-hidden="true">◐</span>
-            <span id="themeLabel">Dark</span>
+        <div class="title-switcher" role="tablist" aria-label="Choose game">
+          <button type="button" class="tab-btn is-active" data-title-switch="sf3" role="tab" aria-selected="true">
+            3rd Strike
+          </button>
+          <button type="button" class="tab-btn" data-title-switch="spf2tu" role="tab" aria-selected="false">
+            Puzzle Fighter
           </button>
         </div>
+
+        <button type="button" class="rule-btn" id="themeToggleBtn" title="Switch Dark / Light theme">
+          <span aria-hidden="true">◐</span>
+          <span id="themeLabel">Dark</span>
+        </button>
       </div>
     </header>
 
     <main class="main-stack">
-      <!-- Editorial Hero Strip -->
+      <!-- Concise Intro -->
       <section class="hero-block">
-        <div class="hero-kicker">
-          <span class="mono-tag">SPEC 01 // HYBRID RL + 60 HZ EXECUTION</span>
-          <span class="kicker-meta">1.50 MB SF3 Brain · 912 KB Puzzle Fighter Brain · Instant Title &amp; QSound Music Swap</span>
-        </div>
-        <h1 class="hero-title">
-          A 30 Hz Neural Brain driving 60 Hz Robot Hands.
-        </h1>
+        <h1 class="hero-title">3rd Strike &amp; Puzzle Fighter AI</h1>
         <p class="hero-sub">
-          Verified native CPS-3 and CPS-2 footage from our fighting and puzzle AIs. Swap live between
-          <strong>Street Fighter III: 3rd Strike</strong> and <strong>Super Puzzle Fighter II Turbo</strong>,
-          step single frames, and hot-swap original arcade QSound stage music in real time without distributing any ROMs.
+          Real gameplay from our neural arcade AIs. Switch games in real time, swap original arcade music, or watch fullscreen — zero ROMs required.
         </p>
       </section>
 
-      <!-- Primary Stage + Audio Deck Grid -->
+      <!-- Main Stage + Music Deck -->
       <section class="stage-grid">
-        <!-- Left: Deterministic Video Stage -->
+        <!-- Left: Game Video Player -->
         <div class="panel cabinet-panel" id="cabinetFrame">
           <div class="panel-head">
             <div class="panel-head-left">
-              <span class="hw-tag" id="activeHwBadge">CPS-3 · QSOUND · 60 HZ</span>
+              <span class="beat-led" id="beatDot" aria-hidden="true"></span>
               <h2 class="panel-title" id="activeTitleHeading">Street Fighter III: 3rd Strike</h2>
             </div>
             <div class="panel-head-actions">
-              <button type="button" class="rule-btn" id="syncModeBtn" title="Toggle between remembering each title's position or syncing timeline % on swap">
-                Slot: Resume
+              <button type="button" class="rule-btn" id="swapNowBtn" title="Switch between 3rd Strike and Puzzle Fighter (Tab)">
+                ⇄ Switch Game
               </button>
-              <button type="button" class="primary-btn" id="swapNowBtn" title="Instant title swap (Tab)">
-                ⇄ Swap Title
+              <button type="button" class="primary-btn" id="fullscreenBtn" title="Watch in fullscreen (F)">
+                ⛶ Fullscreen
               </button>
             </div>
           </div>
 
-          <!-- Dual Preloaded Video Viewport (100% Unobstructed Canvas) -->
+          <!-- Dual Preloaded Viewport (Fullscreen Target) -->
           <div class="viewport-wrap" id="viewportWrap">
             <video
               id="video-sf3"
@@ -114,53 +94,41 @@
               muted
             ></video>
 
-            <!-- Autoplay-Safe Launch Overlay -->
+            <!-- Floating Fullscreen Overlay Controls (visible in fullscreen on hover/tap) -->
+            <div class="fs-overlay" id="fsOverlay" aria-label="Fullscreen controls">
+              <div class="fs-bar">
+                <button type="button" class="fs-btn fs-btn-primary" id="fsPlayBtn">❚❚</button>
+                <button type="button" class="fs-btn" id="fsSwapBtn">⇄ Switch Game</button>
+                <button type="button" class="fs-btn" id="fsMusicBtn">♪ Next Song</button>
+                <button type="button" class="fs-btn" id="fsMuteBtn">🔊</button>
+                <span class="fs-status" id="fsStatusText">Street Fighter III: 3rd Strike</span>
+                <button type="button" class="fs-btn fs-btn-exit" id="fsExitBtn">✕ Exit Fullscreen</button>
+              </div>
+            </div>
+
+            <!-- One-Tap Launch Overlay -->
             <div class="launch-curtain" id="launchCurtain">
               <div class="launch-card">
-                <p class="launch-eyebrow">REAL-ENGINE FOOTAGE · INSTANT TITLE &amp; QSOUND SWAP</p>
-                <h3 class="launch-heading">Start Deterministic Showcase</h3>
+                <h3 class="launch-heading">Press Play to Watch</h3>
                 <p class="launch-copy">
-                  Begins playback with original <strong>3rd Strike — Jazzy NYC '99</strong> CPS-3 QSound stage
-                  music layered with live match SFX. Swap titles or switch arcade stage tracks anytime.
+                  Starts with original <strong>3rd Strike</strong> arcade music and live game SFX. Swap games, change tracks, or go fullscreen anytime.
                 </p>
                 <div class="launch-btns">
                   <button type="button" class="primary-btn btn-lg" id="launchPrimaryBtn">
-                    ▶ Launch with 3rd Strike Stage Music
+                    ▶ Play Showcase
                   </button>
                   <button type="button" class="rule-btn btn-lg" id="launchGameAudioBtn">
-                    ♪ Launch with Raw Match Audio
+                    ♪ Play with Match Sound Only
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Unobstructed Telemetry Bar -->
-          <div class="telemetry-strip">
-            <span class="telemetry-chip" id="hudModelTag">sfiii3ws_latest (1.50 MB) + sfiii3ws_daigo (660 KB)</span>
-            <span class="telemetry-chip telemetry-chip-amber" id="hudIntentPill">READY · PRESS LAUNCH</span>
-          </div>
-
-          <!-- Deterministic Frame & Timeline Transport -->
+          <!-- Simple, Intuitive Playback Bar -->
           <div class="transport-bar">
-            <div class="transport-top">
-              <div class="transport-left">
-                <button type="button" class="t-btn t-btn-play" id="playPauseBtn" aria-label="Play or pause">▶</button>
-                <button type="button" class="t-btn" id="stepBackBtn" title="Step back 1 frame (ArrowLeft)">−1f</button>
-                <button type="button" class="t-btn" id="stepFwdBtn" title="Step forward 1 frame (ArrowRight)">+1f</button>
-                <div class="speed-group" role="group" aria-label="Playback speed">
-                  <button type="button" class="speed-btn" data-speed="0.25">0.25×</button>
-                  <button type="button" class="speed-btn" data-speed="0.5">0.5×</button>
-                  <button type="button" class="speed-btn is-active" data-speed="1">1×</button>
-                </div>
-              </div>
-              <div class="transport-telemetry">
-                <span class="mono-stat" id="frameCounter">FRAME 00000 @ 60Hz</span>
-                <span class="mono-stat dim" id="timeReadout">00:00.00 / 01:07.80</span>
-              </div>
-            </div>
-
-            <div class="scrub-wrap">
+            <div class="transport-simple">
+              <button type="button" class="t-btn t-btn-play" id="playPauseBtn" aria-label="Play or pause">▶</button>
               <input
                 type="range"
                 id="videoScrubber"
@@ -169,115 +137,131 @@
                 max="1000"
                 value="0"
                 step="1"
-                aria-label="Deterministic video timeline scrubber"
+                aria-label="Video timeline"
               />
+              <span class="mono-stat dim" id="timeReadout">00:00 / 01:07</span>
+              <button type="button" class="t-btn" id="toolsToggleBtn" aria-expanded="false" aria-controls="proToolsDrawer">
+                Tools ▾
+              </button>
             </div>
 
-            <div class="chapters-row" id="chaptersRow" aria-label="Deterministic highlight chapters"></div>
+            <!-- Highlight Jumps -->
+            <div class="chapters-row" id="chaptersRow" aria-label="Jump to highlight"></div>
+
+            <!-- Tucked-Away Frame-Step & Telemetry Drawer (5S Clean Default) -->
+            <div class="pro-drawer" id="proToolsDrawer" hidden>
+              <div class="pro-drawer-row">
+                <div class="pro-controls">
+                  <button type="button" class="t-btn" id="stepBackBtn" title="Back 1 frame (←)">−1f</button>
+                  <button type="button" class="t-btn" id="stepFwdBtn" title="Forward 1 frame (→)">+1f</button>
+                  <div class="speed-group" role="group" aria-label="Speed">
+                    <button type="button" class="speed-btn" data-speed="0.25">0.25×</button>
+                    <button type="button" class="speed-btn" data-speed="0.5">0.5×</button>
+                    <button type="button" class="speed-btn is-active" data-speed="1">1×</button>
+                  </div>
+                  <button type="button" class="t-btn" id="syncModeBtn" title="Remember each game's timestamp or sync position when switching">
+                    Swap: Resume
+                  </button>
+                </div>
+                <span class="mono-stat" id="frameCounter">FRAME 00000 @ 60Hz</span>
+              </div>
+              <div class="pro-telemetry">
+                <span class="telemetry-chip" id="hudModelTag">sfiii3ws_latest (1.50 MB) + sfiii3ws_daigo (660 KB)</span>
+                <span class="telemetry-chip telemetry-chip-amber" id="hudIntentPill">READY</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Right: QSound Deck + Active Title Dossier -->
+        <!-- Right: Clean Game Music Deck + Quick Stats -->
         <aside class="side-column">
           <div class="panel deck-panel">
             <div class="deck-header">
               <div>
-                <span class="mono-tag">02 // QSOUND AUDIO DECK</span>
-                <h3 class="deck-title" id="nowPlayingTitle">3rd Strike — Jazzy NYC '99</h3>
-                <p class="deck-sub" id="nowPlayingSub">Original CPS-3 QSound · Ken / Alex Stage</p>
+                <span class="mono-tag">GAME MUSIC</span>
+                <h3 class="deck-title" id="nowPlayingTitle">Jazzy NYC '99</h3>
               </div>
-              <button type="button" class="rule-btn mute-btn" id="muteBtn" aria-label="Mute or unmute all audio">
+              <button type="button" class="rule-btn mute-btn" id="muteBtn" aria-label="Mute or unmute">
                 <span id="muteIcon">🔊</span>
               </button>
             </div>
 
             <div class="eq-wrap">
-              <canvas id="eqCanvas" width="320" height="54" aria-label="Live audio spectrum equalizer"></canvas>
-              <div class="eq-overlay-meta">
-                <span id="eqBadge">CPS-3 BGM · 112 BPM</span>
-                <span id="eqStatus">PAUSED</span>
-              </div>
+              <canvas id="eqCanvas" width="320" height="44" aria-label="Audio visualizer"></canvas>
             </div>
 
-            <div class="track-list" id="trackList" role="radiogroup" aria-label="Choose arcade music track"></div>
+            <div class="track-list" id="trackList" role="radiogroup" aria-label="Select music track"></div>
 
             <div class="mixer-panel">
               <div class="mixer-row">
-                <button type="button" class="mixer-icon-btn" id="musicMuteBtn" title="Toggle Soundtrack Volume">♫</button>
-                <label class="mixer-label" for="musicSlider">Soundtrack</label>
+                <button type="button" class="mixer-icon-btn" id="musicMuteBtn" title="Mute music">♫</button>
+                <label class="mixer-label" for="musicSlider">Music</label>
                 <input type="range" id="musicSlider" class="mixer-slider" min="0" max="100" value="82" />
                 <span class="mixer-val" id="musicVal">82%</span>
               </div>
               <div class="mixer-row">
-                <button type="button" class="mixer-icon-btn" id="sfxMuteBtn" title="Toggle Match SFX Volume">✦</button>
-                <label class="mixer-label" for="sfxSlider">Match SFX</label>
+                <button type="button" class="mixer-icon-btn" id="sfxMuteBtn" title="Mute game SFX">✦</button>
+                <label class="mixer-label" for="sfxSlider">Game SFX</label>
                 <input type="range" id="sfxSlider" class="mixer-slider" min="0" max="100" value="36" />
                 <span class="mixer-val" id="sfxVal">36%</span>
               </div>
             </div>
           </div>
 
-          <div class="panel dossier-panel" id="titleDossier">
-            <div class="dossier-top">
-              <span class="mono-tag" id="dossierEyebrow">ACTIVE TITLE BRIEF</span>
-              <span class="status-badge status-amber" id="dossierTier">S+ APEX</span>
-            </div>
-            <h3 class="dossier-name" id="dossierName">3rd Strike Apex Boss &amp; Evo #37</h3>
-            <p class="dossier-desc" id="dossierDesc"></p>
+          <div class="panel stats-panel">
+            <span class="mono-tag" id="dossierTitle">3RD STRIKE STATS</span>
             <div class="dossier-stats" id="dossierStats"></div>
           </div>
         </aside>
       </section>
 
-      <!-- Architecture Breakdown -->
+      <!-- Clean Architecture Breakdown -->
       <section class="panel arch-panel">
         <div class="arch-header">
           <div>
-            <span class="mono-tag">03 // SYSTEM ARCHITECTURE</span>
-            <h2 class="arch-heading">How the 3rd Strike AI Actually Works</h2>
+            <span class="mono-tag">HOW IT WORKS</span>
+            <h2 class="arch-heading">Brain + Robot Hands</h2>
           </div>
-          <div class="mode-toggle" role="tablist" aria-label="Explanation detail level">
+          <div class="mode-toggle" role="tablist" aria-label="Explanation style">
             <button type="button" class="mode-btn is-active" data-explain-mode="normie" role="tab" aria-selected="true">
               Plain English
             </button>
             <button type="button" class="mode-btn" data-explain-mode="spec" role="tab" aria-selected="false">
-              Engineering Spec
+              Tech Spec
             </button>
           </div>
         </div>
 
         <div class="pipeline-grid" id="pipelineGrid"></div>
 
-        <div class="lower-grid">
-          <div class="training-box">
-            <span class="mono-tag">TRAINING PIPELINE</span>
-            <h3 class="sub-heading" id="trainingTitle">Time-Travel Drills + Fight Club</h3>
-            <ol class="training-steps" id="trainingSteps"></ol>
-          </div>
+        <details class="deep-details">
+          <summary class="details-summary">Training Method &amp; 4 Difficulty Profiles</summary>
+          <div class="lower-grid">
+            <div class="training-box">
+              <span class="mono-tag">HOW WE TRAINED IT</span>
+              <h3 class="sub-heading" id="trainingTitle">Time-Travel Drills + Fight Club</h3>
+              <ol class="training-steps" id="trainingSteps"></ol>
+            </div>
 
-          <div class="profile-box">
-            <span class="mono-tag">60 HZ EXECUTION DIAL</span>
-            <h3 class="sub-heading">Same Brain, 4 Speed Profiles</h3>
-            <p class="profile-intro">
-              The neural brain selects high-level tactics; the 60 Hz execution core dials reflexes from frame-perfect TAS boss down to realistic human timing.
-            </p>
-            <div class="profile-pills" id="profilePills" role="tablist" aria-label="Execution profiles"></div>
-            <div class="profile-readout" id="profileReadout"></div>
+            <div class="profile-box">
+              <span class="mono-tag">EXECUTION SPEED</span>
+              <h3 class="sub-heading">Same Brain, 4 Speed Profiles</h3>
+              <div class="profile-pills" id="profilePills" role="tablist" aria-label="Execution profiles"></div>
+              <div class="profile-readout" id="profileReadout"></div>
+            </div>
           </div>
-        </div>
+        </details>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-left">
-        <strong>DayCade</strong> · Static Deterministic Showcase · Zero ROMs Distributed.
-      </div>
+      <span><strong>DayCade</strong> · Zero ROMs Distributed</span>
       <div class="footer-keys">
         <span><kbd>Space</kbd> Play</span>
-        <span><kbd>Tab</kbd> Swap Title</span>
-        <span><kbd>S</kbd> Next Track</span>
+        <span><kbd>F</kbd> Fullscreen</span>
+        <span><kbd>Tab</kbd> Switch Game</span>
+        <span><kbd>S</kbd> Next Song</span>
         <span><kbd>M</kbd> Mute</span>
-        <span><kbd>←</kbd>/<kbd>→</kbd> Frame Step</span>
       </div>
     </footer>
   </div>

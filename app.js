@@ -7,46 +7,40 @@ const TITLES = {
   sf3: {
     id: 'sf3',
     name: 'Street Fighter III: 3rd Strike',
-    hwBadge: 'CPS-3 · QSOUND · 60 HZ',
+    statsLabel: '3RD STRIKE STATS',
     modelTag: 'sfiii3ws_latest (1.50 MB) + sfiii3ws_daigo (660 KB)',
-    tier: 'S+ APEX',
-    dossierName: '3rd Strike Apex Boss & Evo #37 Specialist',
-    desc: 'A 30 Hz recurrent neural brain picks from 28 tactical intents while a 60 Hz execution core handles frame-exact parries, hit-confirms, option selects, and combos across all 19 characters.',
     fps: 60,
     stats: [
       { val: '3 / 3', key: 'Arcade Diff-8 1CC' },
       { val: '10 / 10', key: '15-Parry Evo #37 KOs' },
-      { val: '100%', key: 'vs. CPU & Inhuman HK' },
-      { val: '1.50 MB', key: 'Exported Browser Brain' },
+      { val: '100%', key: 'vs. CPU & Inhuman Bot' },
+      { val: '1.50 MB', key: 'Browser AI Brain' },
     ],
     chapters: [
-      { time: 0.0, label: 'Act 1 · Stakes Brief', intent: 'CONTEXT · 1-PIXEL HP · ZERO CHIP SURVIVAL' },
-      { time: 15.2, label: 'Act 2 · 15-Hit Parry', intent: 'BRAIN: PARRY_HIGH_COMMIT → HANDS: 60Hz PARRY' },
-      { time: 26.2, label: 'Act 2 · Air Parry #15', intent: 'BRAIN: AIR_PARRY_15 → HANDS: LAND FRAME-1 PUNISH' },
-      { time: 29.5, label: 'Act 2 · 12-Hit Super K.O.', intent: 'BRAIN: OPTIMAL_PUNISH → HANDS: j.HK > cr.MK xx SHIPPU' },
-      { time: 37.5, label: 'Act 3 · 0.35× Slow-Mo', intent: 'DETERMINISTIC 0.35× FRAME-EXACT ENGINE BREAKDOWN' },
+      { time: 0.0, label: 'Intro', intent: 'CONTEXT · 1-PIXEL HP · ZERO CHIP SURVIVAL' },
+      { time: 15.2, label: '15-Hit Parry', intent: 'BRAIN: PARRY_HIGH_COMMIT → HANDS: 60Hz PARRY' },
+      { time: 26.2, label: 'Air Parry #15', intent: 'BRAIN: AIR_PARRY_15 → HANDS: FRAME-1 PUNISH' },
+      { time: 29.5, label: '12-Hit K.O.', intent: 'BRAIN: OPTIMAL_PUNISH → HANDS: SHIPPU K.O.' },
+      { time: 37.5, label: '0.35× Slow-Mo', intent: 'DETERMINISTIC 0.35× FRAME BREAKDOWN' },
     ],
   },
   spf2tu: {
     id: 'spf2tu',
     name: 'Super Puzzle Fighter II Turbo',
-    hwBadge: 'CPS-2 · QSOUND · 60 HZ',
-    modelTag: 'spf2tu_latest (912 KB) · 2-Ply Lookahead + Neural Residual',
-    tier: 'S+ APEX',
-    dossierName: 'Puzzle Fighter 2-Ply Hybrid (60 Hz)',
-    desc: 'Reads the full 6×13 gem board + falling/next pair straight from CPS-2 RAM, evaluates all 24 column/rotation placements via a 2-ply chain simulator, and blends in a 912 KB LSTM residual.',
+    statsLabel: 'PUZZLE FIGHTER STATS',
+    modelTag: 'spf2tu_latest (912 KB) · 2-Ply Lookahead + LSTM',
     fps: 60,
     stats: [
       { val: '8 / 8', key: 'vs. Arcade CPU' },
-      { val: '8 / 8', key: 'Det. vs. Grandmaster' },
-      { val: '912 KB', key: 'Exported Browser Brain' },
-      { val: '2-PLY', key: '60 Hz Chain Lookahead' },
+      { val: '8 / 8', key: 'vs. Grandmaster' },
+      { val: '912 KB', key: 'Browser AI Brain' },
+      { val: '60 Hz', key: '2-Ply Chain Solver' },
     ],
     chapters: [
-      { time: 0.0, label: 'Act 1 · Hybrid AI vs CPU', intent: '2-PLY SOLVER + LSTM · BUILDING POWER GEMS' },
-      { time: 11.0, label: 'Act 1 · Crash Chain Surge', intent: 'CRASH TRIGGER · SENDING COUNTER GEMS' },
-      { time: 22.0, label: 'Act 2 · Hybrid vs 2-Ply Mirror', intent: 'HIGH-SPEED MIRROR · COUNTER-GEM DEFENSE' },
-      { time: 33.0, label: 'Act 2 · High-Board Survival', intent: '60 HZ PLACEMENT · GARBAGE CLEAR & COUNTER' },
+      { time: 0.0, label: 'AI vs. CPU', intent: '2-PLY SOLVER + LSTM · BUILDING POWER GEMS' },
+      { time: 11.0, label: 'Crash Chain', intent: 'CRASH TRIGGER · SENDING COUNTER GEMS' },
+      { time: 22.0, label: 'AI Mirror', intent: 'HIGH-SPEED MIRROR · COUNTER-GEM DEFENSE' },
+      { time: 33.0, label: 'Late Survival', intent: '60 HZ PLACEMENT · GARBAGE CLEAR' },
     ],
   },
 };
@@ -55,59 +49,59 @@ const EXPLAIN_CONTENT = {
   normie: {
     pipeline: [
       {
-        step: 'STEP 01 · EYES',
+        step: '1 · READS MEMORY',
         title: "Reads the Game's Mind, Not Pixels",
-        body: 'Instead of squinting at screenshots, it reads exact coordinates, health, super meter, fireballs, and invisible hitboxes straight from arcade memory—and peeks ahead in animation tables to know the exact frame a punch lands.',
-        code: '192 live numbers → positions · hitboxes · frame advantage · opponent habits',
+        body: 'Instead of squinting at pixels, it reads exact positions, health, super meter, fireballs, and invisible hitboxes straight from memory—and peeks ahead to see the exact frame an attack lands.',
+        code: '',
       },
       {
-        step: 'STEP 02 · BRAIN (30 HZ)',
+        step: '2 · 30 HZ BRAIN',
         title: 'Tiny AI Picks the Game Plan',
-        body: 'A compact neural net with short-term memory picks one of 28 clear tactics 30 times a second (poke, throw, anti-air, parry, punish, Super). Common-sense guardrails cross out impossible moves first.',
-        code: '1.50 MB brain → 28 tactics (throws, parries, pokes, anti-airs, supers)',
+        body: 'A 1.5 MB neural net with short-term memory picks one of 28 clear tactics 30 times a second (poke, throw, anti-air, parry, punish, Super). Common-sense rules cross out impossible moves first.',
+        code: '',
       },
       {
-        step: 'STEP 03 · HANDS (60 HZ)',
-        title: 'Robot Hands Hit Every Input Cleanly',
-        body: 'A deterministic 60 FPS execution engine converts the Brain’s call into frame-exact stick motions, parries, charge timing, hit-confirms, and verified combos—identical in Python and browser JS.',
-        code: '60 Hz inputs → dynamic 19-char parries · option selects · zero-drop combos',
+        step: '3 · 60 HZ HANDS',
+        title: 'Robot Hands Hit Every Input',
+        body: 'A deterministic 60 FPS execution engine converts the Brain’s call into frame-exact stick motions, parries, hit-confirms, and verified combos—running identically in Python and the browser.',
+        code: '',
       },
     ],
     trainingTitle: 'Time-Travel Drills + Fight Club',
     trainingSteps: [
-      ['Time-Travel Practice: ', 'Paused tense moments, saved the emulator state, tested 8 different choices in parallel, and taught the AI whichever move actually won the exchange.'],
-      ['Training-Only Coach: ', 'Used a bigger judge network during practice to speed up learning, then threw it away before export so the browser model stays 1.50 MB.'],
-      ['Fight Club League: ', 'Trained against arcade CPU, copies of itself, older versions, and 5 nasty anti-human cheese bots (parry baiters, fireball spammers, throw traps).'],
-      ['Banned Villain Bot: ', 'Trained a dedicated exploiter bot to find holes in our main AI, forced our main AI to close those holes, and permanently locked the villain out of shipping.'],
+      ['Time-Travel Practice: ', 'Paused tense moments, tested 8 choices in parallel, and taught the AI whichever move actually won the exchange.'],
+      ['Training-Only Coach: ', 'Used a bigger judge network during practice to learn faster, then threw it away on export so the shipped brain stays 1.5 MB.'],
+      ['Fight Club League: ', 'Trained against the arcade CPU, copies of itself, older versions, and 5 custom cheese bots (parry baiters, fireball spammers, throw traps).'],
+      ['Banned Villain Bot: ', 'Trained an exploiter bot purely to find holes in our AI, made our AI patch those holes, and locked the villain out from ever shipping.'],
     ],
   },
   spec: {
     pipeline: [
       {
-        step: 'STAGE 01 · ADAPTER',
-        title: 'SFIII3WSAdapter (sfiii3ws-v2-192)',
-        body: 'Batched CPS-3 RAM + ROM reads decode 4-box hurtbox/hitbox geometry, 80-slot projectile pool TTC, 20-char + 3-SA one-hot vectors, parry cooldowns, opponent habit EMAs, and a 24-step ROM animation oracle.',
-        code: 'obs_dim=192 | _walk_anim_oracle -> (startup, active_left, recovery, next_hit_eta)',
+        step: '01 · ADAPTER',
+        title: 'SFIII3WSAdapter (192-dim)',
+        body: 'Batched CPS-3 RAM + ROM reads decode 4-box hurtbox/hitbox geometry, 80-slot projectile pool TTC, 20-char + 3-SA one-hots, parry cooldowns, opponent habit EMAs, and a 24-step ROM animation oracle.',
+        code: 'obs=192 | _walk_anim_oracle -> startup, active, recovery, next_hit_eta',
       },
       {
-        step: 'STAGE 02 · POLICY',
-        title: 'DayCadePolicy (Asymmetric Actor-Critic)',
-        body: 'Exported actor is 192→192→192→LSTM(192)→Discrete(28) (375,196 f32 params) with exact -1e8 kinematic action masking. Training uses a decoupled 256-unit critic (220→256→256→LSTM(256)→1) stripped at export.',
-        code: 'packed_obs=[obs_192, mask_28, flag_1] | KL(pi_ref || pi_theta) + 3-state loss gate',
+        step: '02 · POLICY',
+        title: 'Asymmetric Actor-Critic LSTM',
+        body: 'Exported actor is 192→192→192→LSTM(192)→Discrete(28) (375,196 f32 params) with -1e8 kinematic action masking. Training uses a decoupled 256-unit critic stripped at export.',
+        code: 'packed=[obs_192, mask_28, flag_1] | KL(pi_ref || pi_theta)',
       },
       {
-        step: 'STAGE 03 · EXEC CORE',
-        title: 'SF3ExecutionCore (1:1 Python / JS Parity)',
-        body: '60 Hz execution engine with Int32Array(128) rollback snapshots & Mulberry32 PRNG: universal 19-char multi-hit parry, 1f-neutral Red Parry, Air-Parry land-cancel punish, Matrix Footsies, and beam-searched routes.',
-        code: 'sfiii3ws_latest: 14/14 gates | 3/3 Diff-8 1CC | 82.3% punish | 21.7% whiff',
+        step: '03 · EXEC CORE',
+        title: '60 Hz SF3ExecutionCore',
+        body: 'Int32Array(128) rollback snapshots + Mulberry32 PRNG mirrored 1:1 in JS: universal 19-char multi-hit parry, 1f-neutral Red Parry, Air-Parry land-cancel punish, and beam-searched routes.',
+        code: '14/14 gates | 3/3 Diff-8 1CC | 82.3% punish | 21.7% whiff',
       },
     ],
     trainingTitle: 'Counterfactual Rollback DAgger → KL-Anchored PFSP PPO',
     trainingSteps: [
-      ['Stage 0 (Counterfactual DAgger): ', '12 parallel native FBNeo workers fork 1.91 MB opt_mode savestates on high-leverage frames, roll out 8 legal intents for 7 steps, and mine soft Q-targets to build frozen pi_ref.'],
-      ['Stage 1 (KL Bootcamp): ', '3-state masked PPO (actionable: full loss; frozen/hitstun: critic-only; overridden P2: ignored) with 2-epoch critic warmup vs CPU, sparring, pro_punish, V2 ref, and 5 Human-Killer bots.'],
-      ['Stage 2–3 (Mixed Self-Play + Exploiter): ', '70/30 live mirror + PFSP historical mains, followed by an Exploiter sparring branch (hard-banned via assert_promotable_candidate) and Main league response.'],
-      ['Stage 4 (Clinical Lock + Companion Models): ', 'Low/zero-shaping lock (sfiii3ws_v8_lock_final → sfiii3ws_latest) plus standalone 60 Hz Evo #37 Daigo LSTM (10/10 15-parry KOs) and 60 Hz Combo Skill (100% holdout conversion).'],
+      ['Stage 0 (Counterfactual DAgger): ', '12 parallel native FBNeo workers fork 1.91 MB opt_mode savestates on key frames, roll out 8 legal intents for 7 steps, and mine Q-targets to build frozen pi_ref.'],
+      ['Stage 1 (KL Bootcamp): ', '3-state masked PPO with 2-epoch critic warmup vs CPU, sparring, pro_punish, V2 ref, and 5 adversarial Human-Killer bots.'],
+      ['Stage 2–3 (Self-Play + Exploiter): ', '70/30 live mirror + PFSP historical mains, followed by a hard-banned Exploiter sparring branch and Main response.'],
+      ['Stage 4 (Clinical Lock): ', 'Zero/low-shaping lock (sfiii3ws_latest) plus standalone 60 Hz Evo #37 Daigo LSTM (10/10 15-parry KOs) and 60 Hz Puzzle Fighter 2-ply hybrid.'],
     ],
   },
 };
@@ -116,26 +110,26 @@ const EXEC_PROFILES = [
   {
     id: 'inhuman',
     label: 'Inhuman',
-    summary: 'Zero-frame cold reaction, 100% universal multi-hit parries, 1-pixel Matrix Footsies spacing, wakeup Guard-Jump OS, and frame-1 max punishes.',
-    metrics: ['0f Cold Delay', '100% Parry Rate', '100% Throw Tech', 'Matrix Footsies ON'],
+    summary: 'Zero-frame cold reaction, 100% universal multi-hit parries, 1-pixel footsies spacing, and frame-1 max punishes.',
+    metrics: ['0f Reaction', '100% Parry', '100% Throw Tech'],
   },
   {
     id: 'cracked',
     label: 'Cracked',
-    summary: 'Top-end arcade boss feel: 0f cold reaction and near-perfect parries on medium/heavy attacks and supers, without 1-pixel Matrix Footsies micro-dancing.',
-    metrics: ['0f Cold Delay', '92–100% Parry', '100% Throw Tech', 'Wakeup OS ON'],
+    summary: 'Arcade boss feel: 0f cold reaction and near-perfect medium/heavy & super parries without 1-pixel micro-dancing.',
+    metrics: ['0f Reaction', '92–100% Parry', '100% Throw Tech'],
   },
   {
     id: 'tournament',
     label: 'Tournament',
-    summary: 'Evo Top-8 human champion tuning: 2-frame cold delay, realistic light-poke parry rates (24%), sharp jump/super parries (95%), and 90% win rate vs. our Human-Killer suite.',
-    metrics: ['2f Cold Delay', '24–95% Parry', '84% Throw Tech', '90% HK Suite WR'],
+    summary: 'Evo Top-8 champion tuning: 2-frame delay, realistic light-poke parry rates (24%), sharp jump/super parries (95%).',
+    metrics: ['2f Reaction', '24–95% Parry', '90% HK Suite WR'],
   },
   {
     id: 'human_like',
     label: 'Human-Like',
-    summary: 'Relaxed sparring partner: 8-frame reaction delay, jittered parry windows, occasional missed hit-confirms (85%), and auto-reflexes turned off.',
-    metrics: ['8f Cold Delay', '8–65% Parry', '55% Throw Tech', 'Auto-Reflex OFF'],
+    summary: 'Relaxed sparring partner: 8-frame reaction delay, jittered parry windows, and occasional missed hit-confirms.',
+    metrics: ['8f Reaction', '8–65% Parry', '55% Throw Tech'],
   },
 ];
 
@@ -144,27 +138,28 @@ const THEMES = [
   { id: 'paper', label: 'Paper' },
 ];
 
-function fmtTime(sec) {
+function fmtShortTime(sec) {
   const s = Number.isFinite(sec) && sec > 0 ? sec : 0;
   const mins = Math.floor(s / 60);
-  const rem = s - mins * 60;
-  const whole = Math.floor(rem);
-  const cs = Math.floor((rem - whole) * 100);
-  return `${String(mins).padStart(2, '0')}:${String(whole).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+  const whole = Math.floor(s - mins * 60);
+  return `${String(mins).padStart(2, '0')}:${String(whole).padStart(2, '0')}`;
 }
 
 class DayCadeShowcaseApp {
   constructor() {
     this.activeTitleId = 'sf3';
-    this.syncSwap = false; // false = resume each title's slot, true = sync timeline %
+    this.syncSwap = false;
     this.explainMode = 'normie';
     this.activeProfileId = 'inhuman';
     this.themeIdx = 0;
     this.launched = false;
     this.playbackRate = 1.0;
     this.scrubbing = false;
+    this.pseudoFullscreen = false;
+    this._fsHideTimer = null;
 
     this.audio = new ShowcaseAudioEngine();
+    this.viewportWrap = document.getElementById('viewportWrap');
     this.videos = {
       sf3: document.getElementById('video-sf3'),
       spf2tu: document.getElementById('video-spf2tu'),
@@ -175,7 +170,7 @@ class DayCadeShowcaseApp {
     this.eqCanvas = document.getElementById('eqCanvas');
     this.eqCtx = this.eqCanvas.getContext('2d');
     this.eqBins = new Uint8Array(64);
-    this.eqSmooth = new Float32Array(24);
+    this.eqSmooth = new Float32Array(20);
 
     this._loadTheme();
     this._bindDom();
@@ -191,7 +186,7 @@ class DayCadeShowcaseApp {
 
   _loadTheme() {
     try {
-      const saved = localStorage.getItem('daycade_showcase_theme_v1');
+      const saved = localStorage.getItem('daycade_showcase_theme_v2');
       const idx = THEMES.findIndex((t) => t.id === saved);
       if (idx >= 0) this.themeIdx = idx;
     } catch (_) {}
@@ -204,12 +199,12 @@ class DayCadeShowcaseApp {
     const lbl = document.getElementById('themeLabel');
     if (lbl) lbl.textContent = t.label;
     try {
-      localStorage.setItem('daycade_showcase_theme_v1', t.id);
+      localStorage.setItem('daycade_showcase_theme_v2', t.id);
     } catch (_) {}
   }
 
   _bindDom() {
-    // Topbar title tabs
+    // Game switcher tabs
     document.querySelectorAll('[data-title-switch]').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.switchTitle(btn.getAttribute('data-title-switch'));
@@ -220,9 +215,68 @@ class DayCadeShowcaseApp {
       this.switchTitle(this.activeTitleId === 'sf3' ? 'spf2tu' : 'sf3');
     });
 
+    document.getElementById('fullscreenBtn')?.addEventListener('click', () => this.toggleFullscreen());
+    document.getElementById('fsExitBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.exitFullscreen();
+    });
+    document.getElementById('fsPlayBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.togglePlay();
+    });
+    document.getElementById('fsSwapBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.switchTitle(this.activeTitleId === 'sf3' ? 'spf2tu' : 'sf3');
+    });
+    document.getElementById('fsMusicBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.audio.cycleTrack();
+    });
+    document.getElementById('fsMuteBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.audio.toggleMute();
+    });
+
+    // Click viewport to play/pause once launched; double-click to toggle fullscreen
+    this.viewportWrap?.addEventListener('click', (e) => {
+      if (!this.launched) return;
+      if (e.target.closest('.fs-overlay') || e.target.closest('.launch-curtain')) return;
+      if (this.isFullscreen()) {
+        this._bumpFsUi();
+      } else {
+        this.togglePlay();
+      }
+    });
+    this.viewportWrap?.addEventListener('dblclick', (e) => {
+      if (!this.launched) return;
+      if (e.target.closest('.fs-overlay') || e.target.closest('.launch-curtain')) return;
+      this.toggleFullscreen();
+    });
+    this.viewportWrap?.addEventListener('mousemove', () => {
+      if (this.isFullscreen()) this._bumpFsUi();
+    });
+    this.viewportWrap?.addEventListener('touchstart', () => {
+      if (this.isFullscreen()) this._bumpFsUi();
+    }, { passive: true });
+
+    const onFsChange = () => this._syncFullscreenUi();
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+
+    // Collapsible pro tools drawer
+    const toolsBtn = document.getElementById('toolsToggleBtn');
+    const drawer = document.getElementById('proToolsDrawer');
+    toolsBtn?.addEventListener('click', () => {
+      const open = drawer.hasAttribute('hidden');
+      if (open) drawer.removeAttribute('hidden');
+      else drawer.setAttribute('hidden', '');
+      toolsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toolsBtn.textContent = open ? 'Tools ▴' : 'Tools ▾';
+    });
+
     document.getElementById('syncModeBtn')?.addEventListener('click', (e) => {
       this.syncSwap = !this.syncSwap;
-      e.currentTarget.textContent = this.syncSwap ? 'Slot: Sync %' : 'Slot: Resume';
+      e.currentTarget.textContent = this.syncSwap ? 'Swap: Sync %' : 'Swap: Resume';
     });
 
     document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
@@ -312,6 +366,11 @@ class DayCadeShowcaseApp {
       if (e.code === 'Space') {
         e.preventDefault();
         this.togglePlay();
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        this.toggleFullscreen();
+      } else if (e.key === 'Escape' && this.pseudoFullscreen) {
+        this.exitFullscreen();
       } else if (e.code === 'Tab') {
         e.preventDefault();
         this.switchTitle(this.activeTitleId === 'sf3' ? 'spf2tu' : 'sf3');
@@ -331,6 +390,73 @@ class DayCadeShowcaseApp {
         this.stepFrames(1);
       }
     });
+  }
+
+  isFullscreen() {
+    return Boolean(
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      this.pseudoFullscreen
+    );
+  }
+
+  async toggleFullscreen() {
+    if (this.isFullscreen()) {
+      await this.exitFullscreen();
+      return;
+    }
+    if (!this.launched) {
+      await this.launch(this.audio.trackId);
+    }
+    const el = this.viewportWrap;
+    if (!el) return;
+    try {
+      if (el.requestFullscreen) {
+        await el.requestFullscreen();
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      } else {
+        this.pseudoFullscreen = true;
+        el.classList.add('is-pseudo-fullscreen');
+      }
+    } catch (_) {
+      // Fallback for browsers/iOS where Fullscreen API rejects
+      this.pseudoFullscreen = true;
+      el.classList.add('is-pseudo-fullscreen');
+    }
+    this._syncFullscreenUi();
+    this._bumpFsUi();
+  }
+
+  async exitFullscreen() {
+    if (this.pseudoFullscreen) {
+      this.pseudoFullscreen = false;
+      this.viewportWrap?.classList.remove('is-pseudo-fullscreen');
+    }
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    } catch (_) {}
+    this._syncFullscreenUi();
+  }
+
+  _bumpFsUi() {
+    if (!this.viewportWrap) return;
+    this.viewportWrap.classList.add('fs-ui-visible');
+    if (this._fsHideTimer) clearTimeout(this._fsHideTimer);
+    this._fsHideTimer = setTimeout(() => {
+      this.viewportWrap?.classList.remove('fs-ui-visible');
+    }, 2600);
+  }
+
+  _syncFullscreenUi() {
+    const fs = this.isFullscreen();
+    const btn = document.getElementById('fullscreenBtn');
+    if (btn) btn.textContent = fs ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
+    if (!fs) this.viewportWrap?.classList.remove('fs-ui-visible');
   }
 
   getActiveVideo() {
@@ -436,20 +562,20 @@ class DayCadeShowcaseApp {
 
   _updatePlayBtn() {
     const v = this.getActiveVideo();
+    const glyph = v && !v.paused ? '❚❚' : '▶';
     const btn = document.getElementById('playPauseBtn');
-    if (btn) btn.textContent = v && !v.paused ? '❚❚' : '▶';
+    const fsBtn = document.getElementById('fsPlayBtn');
+    if (btn) btn.textContent = glyph;
+    if (fsBtn) fsBtn.textContent = glyph;
   }
 
   _renderTitleMeta() {
     const meta = TITLES[this.activeTitleId];
-    document.getElementById('activeHwBadge').textContent = meta.hwBadge;
     document.getElementById('activeTitleHeading').textContent = meta.name;
     document.getElementById('hudModelTag').textContent = meta.modelTag;
-    document.getElementById('dossierTier').textContent = meta.tier;
-    document.getElementById('dossierName').textContent = meta.dossierName;
-    document.getElementById('dossierDesc').textContent = meta.desc;
+    document.getElementById('dossierTitle').textContent = meta.statsLabel;
+    this._updateFsStatus();
 
-    // Render stats safely
     const statsEl = document.getElementById('dossierStats');
     const statNodes = meta.stats.map((st) => {
       const tile = document.createElement('div');
@@ -465,7 +591,6 @@ class DayCadeShowcaseApp {
     });
     statsEl.replaceChildren(...statNodes);
 
-    // Render chapter pills safely
     const chapRow = document.getElementById('chaptersRow');
     const chapNodes = meta.chapters.map((ch, idx) => {
       const btn = document.createElement('button');
@@ -475,7 +600,7 @@ class DayCadeShowcaseApp {
 
       const tSpan = document.createElement('span');
       tSpan.className = 'chapter-time';
-      tSpan.textContent = fmtTime(ch.time).slice(0, 5);
+      tSpan.textContent = fmtShortTime(ch.time);
 
       const lblSpan = document.createElement('span');
       lblSpan.textContent = ch.label;
@@ -500,6 +625,14 @@ class DayCadeShowcaseApp {
     chapRow.replaceChildren(...chapNodes);
   }
 
+  _updateFsStatus() {
+    const el = document.getElementById('fsStatusText');
+    if (!el) return;
+    const meta = TITLES[this.activeTitleId];
+    const st = this.audio.getState();
+    el.textContent = `${meta.name} · ♪ ${st.track.shortTitle || st.track.title}`;
+  }
+
   _renderTracks() {
     const list = document.getElementById('trackList');
     const nodes = SOUNDTRACKS.map((tr) => {
@@ -509,21 +642,15 @@ class DayCadeShowcaseApp {
       btn.dataset.trackId = tr.id;
       btn.setAttribute('role', 'radio');
 
-      const main = document.createElement('span');
-      main.className = 'track-btn-main';
       const title = document.createElement('span');
       title.className = 'track-btn-title';
-      title.textContent = tr.title;
-      const sub = document.createElement('span');
-      sub.className = 'track-btn-sub';
-      sub.textContent = tr.subtitle;
-      main.append(title, sub);
+      title.textContent = tr.shortTitle || tr.title;
 
       const badge = document.createElement('span');
       badge.className = 'track-btn-badge';
       badge.textContent = tr.badge;
 
-      btn.append(main, badge);
+      btn.append(title, badge);
       btn.addEventListener('click', async () => {
         if (!this.launched) {
           await this.launch(tr.id);
@@ -537,15 +664,12 @@ class DayCadeShowcaseApp {
   }
 
   _syncAudioUi(st) {
-    document.getElementById('nowPlayingTitle').textContent = st.track.title;
-    document.getElementById('nowPlayingSub').textContent = st.track.subtitle;
-    document.getElementById('eqBadge').textContent = `${st.track.badge} · ${st.track.bpm} BPM`;
-    document.getElementById('eqStatus').textContent = !st.playing
-      ? 'PAUSED'
-      : st.muted
-        ? 'MUTED'
-        : 'LIVE MIX';
-    document.getElementById('muteIcon').textContent = st.muted ? '🔇' : '🔊';
+    document.getElementById('nowPlayingTitle').textContent = st.track.shortTitle || st.track.title;
+    const muteGlyph = st.muted ? '🔇' : '🔊';
+    document.getElementById('muteIcon').textContent = muteGlyph;
+    const fsMute = document.getElementById('fsMuteBtn');
+    if (fsMute) fsMute.textContent = muteGlyph;
+    this._updateFsStatus();
 
     const mPct = Math.round(st.musicVol * 100);
     const sPct = Math.round(st.sfxVol * 100);
@@ -582,11 +706,13 @@ class DayCadeShowcaseApp {
       body.className = 'pipe-body';
       body.textContent = p.body;
 
-      const code = document.createElement('div');
-      code.className = 'pipe-code';
-      code.textContent = p.code;
-
-      card.append(step, h3, body, code);
+      card.append(step, h3, body);
+      if (p.code) {
+        const code = document.createElement('div');
+        code.className = 'pipe-code';
+        code.textContent = p.code;
+        card.append(code);
+      }
       return card;
     });
     grid.replaceChildren(...cards);
@@ -658,21 +784,20 @@ class DayCadeShowcaseApp {
     document.getElementById('frameCounter').textContent =
       `FRAME ${String(frameNum).padStart(5, '0')} @ ${meta.fps}Hz`;
     document.getElementById('timeReadout').textContent =
-      `${fmtTime(cur)} / ${fmtTime(dur)}`;
+      `${fmtShortTime(cur)} / ${fmtShortTime(dur)}`;
 
     if (!this.scrubbing && dur > 0) {
       const sc = document.getElementById('videoScrubber');
       if (sc) sc.value = String(Math.round((cur / dur) * 1000));
     }
 
-    // Highlight active chapter + intent pill
     let activeIdx = 0;
     for (let i = 0; i < meta.chapters.length; i += 1) {
       if (cur >= meta.chapters[i].time - 0.15) activeIdx = i;
     }
     const intentPill = document.getElementById('hudIntentPill');
     if (intentPill) {
-      intentPill.textContent = this.launched ? meta.chapters[activeIdx].intent : 'READY · PRESS LAUNCH';
+      intentPill.textContent = this.launched ? meta.chapters[activeIdx].intent : 'READY';
     }
     document.querySelectorAll('.chapter-pill').forEach((el) => {
       el.classList.toggle('is-active', Number(el.dataset.chapIdx) === activeIdx);
@@ -692,7 +817,7 @@ class DayCadeShowcaseApp {
 
     const dot = document.getElementById('beatDot');
     if (dot) {
-      dot.style.transform = `scale(${1 + beatPulse * 0.45})`;
+      dot.style.transform = `scale(${1 + beatPulse * 0.4})`;
     }
 
     this.audio.getVisualizerBins(this.eqBins);
@@ -704,16 +829,15 @@ class DayCadeShowcaseApp {
       let target = 0.08;
       if (st.playing && !st.muted) {
         if (st.trackId === 'match-only') {
-          // Subtle beat-reactive arcade activity bars when routing direct video audio
           const wave = Math.abs(Math.sin(performance.now() * 0.004 + i * 0.55));
-          target = 0.18 + wave * 0.45 + beatPulse * 0.25;
+          target = 0.18 + wave * 0.42 + beatPulse * 0.22;
         } else {
-          const binIdx = Math.min(this.eqBins.length - 1, Math.floor(i * 1.6));
+          const binIdx = Math.min(this.eqBins.length - 1, Math.floor(i * 1.8));
           target = Math.max(0.08, this.eqBins[binIdx] / 255);
         }
       }
       this.eqSmooth[i] += (target - this.eqSmooth[i]) * 0.28;
-      const barH = Math.max(4, this.eqSmooth[i] * (h - 6));
+      const barH = Math.max(4, this.eqSmooth[i] * (h - 4));
       const x = i * (barW + gap);
       const y = h - barH;
 
