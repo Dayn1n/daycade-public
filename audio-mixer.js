@@ -169,6 +169,15 @@ export class ShowcaseAudioEngine {
     this._syncVideoElementVolumes();
   }
 
+  setVideoElement(videoEl) {
+    this.videoNodes.clear();
+    if (videoEl) {
+      this.videoNodes.set('active', { el: videoEl });
+      this.activeVideoId = 'active';
+    }
+    this._syncVideoElementVolumes();
+  }
+
   _syncVideoElementVolumes() {
     const isMatchOnly = this.trackId === 'match-only';
     const effSfx = this.muted ? 0 : isMatchOnly ? Math.max(0.85, this.sfxVol) : this.sfxVol;

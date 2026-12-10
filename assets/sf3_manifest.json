@@ -1,0 +1,115 @@
+{
+  "id": "sf3",
+  "fps": 60,
+  "resolution": "1280x720",
+  "totalDuration": 833.3167,
+  "cleared": true,
+  "parries": 71,
+  "peakCombo": 14,
+  "segments": [
+    {
+      "src": "./assets/sf3_p1.mp4",
+      "xraySrc": "./assets/sf3_p1.xrt.gz",
+      "duration": 213.3,
+      "frames": 12798,
+      "sizeBytes": 41921095,
+      "startOffset": 0.0
+    },
+    {
+      "src": "./assets/sf3_p2.mp4",
+      "xraySrc": "./assets/sf3_p2.xrt.gz",
+      "duration": 241.5667,
+      "frames": 14494,
+      "sizeBytes": 45825394,
+      "startOffset": 213.3
+    },
+    {
+      "src": "./assets/sf3_p3.mp4",
+      "xraySrc": "./assets/sf3_p3.xrt.gz",
+      "duration": 183.9167,
+      "frames": 11035,
+      "sizeBytes": 34929957,
+      "startOffset": 454.8667
+    },
+    {
+      "src": "./assets/sf3_p4.mp4",
+      "xraySrc": "./assets/sf3_p4.xrt.gz",
+      "duration": 194.5333,
+      "frames": 11672,
+      "sizeBytes": 38636928,
+      "startOffset": 638.7834
+    }
+  ],
+  "chapters": [
+    {
+      "time": 0.0,
+      "label": "Fighter Select",
+      "intent": "COIN-IN \u00b7 PICKING KEN + SUPER ART I"
+    },
+    {
+      "time": 16.03,
+      "label": "S1 \u00b7 Yang",
+      "intent": "STAGE 1/12 \u00b7 KEN vs YANG"
+    },
+    {
+      "time": 78.58,
+      "label": "S2 \u00b7 Alex",
+      "intent": "STAGE 2/12 \u00b7 KEN vs ALEX"
+    },
+    {
+      "time": 140.82,
+      "label": "S3 \u00b7 Oro",
+      "intent": "STAGE 3/12 \u00b7 KEN vs ORO"
+    },
+    {
+      "time": 213.3,
+      "label": "S4 \u00b7 Ken",
+      "intent": "STAGE 4/12 \u00b7 KEN vs KEN"
+    },
+    {
+      "time": 299.97,
+      "label": "S5 \u00b7 Dudley",
+      "intent": "STAGE 5/12 \u00b7 KEN vs DUDLEY"
+    },
+    {
+      "time": 377.25,
+      "label": "S6 \u00b7 Elena",
+      "intent": "STAGE 6/12 \u00b7 KEN vs ELENA"
+    },
+    {
+      "time": 454.87,
+      "label": "S7 \u00b7 Ryu",
+      "intent": "STAGE 7/12 \u00b7 KEN vs RYU"
+    },
+    {
+      "time": 521.23,
+      "label": "S8 \u00b7 Sean",
+      "intent": "STAGE 8/12 \u00b7 KEN vs SEAN"
+    },
+    {
+      "time": 574.92,
+      "label": "S9 \u00b7 Twelve",
+      "intent": "STAGE 9/12 \u00b7 KEN vs TWELVE"
+    },
+    {
+      "time": 638.78,
+      "label": "S10 \u00b7 Makoto",
+      "intent": "STAGE 10/12 \u00b7 KEN vs MAKOTO"
+    },
+    {
+      "time": 707.68,
+      "label": "S11 \u00b7 Urien",
+      "intent": "STAGE 11/12 \u00b7 KEN vs URIEN"
+    },
+    {
+      "time": 778.12,
+      "label": "Boss \u00b7 Gill",
+      "intent": "FINAL BOSS \u00b7 KEN vs GILL"
+    },
+    {
+      "time": 828.33,
+      "label": "1CC Clear!",
+      "intent": "ARCADE 1CC COMPLETE \u00b7 12/12 WINS"
+    }
+  ]
+}

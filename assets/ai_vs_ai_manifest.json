@@ -1,0 +1,41 @@
+{
+  "id": "ai-vs-ai",
+  "fps": 60,
+  "resolution": "1280x720",
+  "totalDuration": 222.5232,
+  "segments": [
+    {
+      "src": "./assets/ai_vs_ai_showcase.mp4",
+      "duration": 222.5232,
+      "startOffset": 0.0,
+      "sizeBytes": 42543005
+    }
+  ],
+  "chapters": [
+    {
+      "time": 0.0,
+      "label": "Dudley vs Makoto",
+      "intent": "AI VS AI \u00b7 FULL 2-ROUND INHUMAN MATCH \u00b7 DUDLEY (SA3) vs MAKOTO (SA2)"
+    },
+    {
+      "time": 79.0,
+      "label": "Ken vs Chun-Li",
+      "intent": "AI VS AI \u00b7 SF3 INHUMAN MIRROR \u00b7 sfiii3ws_latest"
+    },
+    {
+      "time": 114.0,
+      "label": "Ken vs Ryu",
+      "intent": "AI VS AI \u00b7 INHUMAN KEN vs TOURNAMENT RYU"
+    },
+    {
+      "time": 149.0,
+      "label": "Evo #37 15-Parry K.O.",
+      "intent": "LIVE 60HZ \u00b7 15/15 DAIGO PARRY + 12-HIT SHIPPU K.O."
+    },
+    {
+      "time": 162.5,
+      "label": "Puzzle AI vs AI",
+      "intent": "AI VS AI \u00b7 HYBRID LSTM vs 2-PLY GRANDMASTER"
+    }
+  ]
+}

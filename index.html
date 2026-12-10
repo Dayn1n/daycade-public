@@ -6,7 +6,7 @@
   <title>DayCade — 3rd Strike, Puzzle Fighter &amp; AI vs AI Showcase</title>
   <meta name="description" content="Uncut Arcade 1CC playthroughs from Fighter Select, live hitbox X-Ray, and AI vs AI showcases for Street Fighter III: 3rd Strike and Super Puzzle Fighter II Turbo — swap games, swap original arcade music, and watch fullscreen with zero ROMs." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
   <div class="sheet">
@@ -63,6 +63,7 @@
             <div class="panel-head-left">
               <span class="beat-led" id="beatDot" aria-hidden="true"></span>
               <h2 class="panel-title" id="activeTitleHeading">Street Fighter III: 3rd Strike</h2>
+              <span class="status-badge res-badge" id="resolutionBadge" title="Native 1280×720 60 FPS hardware-decoded H.264">720p · 60Hz</span>
             </div>
             <div class="panel-head-actions">
               <button type="button" class="rule-btn xray-btn" id="xrayToggleBtn" aria-pressed="false" title="Toggle frame-synced hitbox &amp; input X-Ray view (X)">
@@ -77,48 +78,30 @@
             </div>
           </div>
 
-          <!-- Preloaded Multi-Title Viewport (Fullscreen Target) -->
+          <!-- Single-Pipeline HD 60Hz Viewport + Native-DPI Vector X-Ray Overlay -->
           <div class="viewport-wrap" id="viewportWrap">
             <video
-              id="video-sf3"
+              id="stageVideo"
               class="stage-video is-active"
-              src="./assets/sf3_showcase.mp4"
-              poster="./assets/sf3_poster.jpg"
+              poster="./assets/sf3_poster.jpg?v=7"
+              playsinline
+              preload="metadata"
+              muted
+            ></video>
+            <video
+              id="stageVideoStandby"
+              class="stage-video is-standby"
               playsinline
               preload="auto"
-              loop
               muted
+              aria-hidden="true"
             ></video>
-            <video
-              id="video-sf3-xray"
-              class="stage-video"
-              src="./assets/sf3_xray_showcase.mp4"
-              poster="./assets/sf3_xray_poster.jpg"
-              playsinline
-              preload="metadata"
-              loop
-              muted
-            ></video>
-            <video
-              id="video-spf2tu"
-              class="stage-video"
-              src="./assets/spf2tu_showcase.mp4?v=6"
-              poster="./assets/spf2tu_poster.jpg?v=6"
-              playsinline
-              preload="metadata"
-              loop
-              muted
-            ></video>
-            <video
-              id="video-ai-vs-ai"
-              class="stage-video"
-              src="./assets/ai_vs_ai_showcase.mp4?v=4"
-              poster="./assets/ai_vs_ai_poster.jpg?v=4"
-              playsinline
-              preload="metadata"
-              loop
-              muted
-            ></video>
+            <canvas
+              id="xrayCanvas"
+              class="xray-canvas"
+              hidden
+              aria-hidden="true"
+            ></canvas>
 
             <!-- Floating Fullscreen Overlay Controls (visible in fullscreen on hover/tap) -->
             <div class="fs-overlay" id="fsOverlay" aria-label="Fullscreen controls">
@@ -304,6 +287,6 @@
     </footer>
   </div>
 
-  <script type="module" src="./app.js?v=6"></script>
+  <script type="module" src="./app.js?v=7"></script>
 </body>
 </html>

@@ -1,0 +1,92 @@
+{
+  "id": "spf2tu",
+  "fps": 60,
+  "resolution": "1280x720",
+  "totalDuration": 875.8167,
+  "cleared": true,
+  "wins": 9,
+  "maxScore": 334210,
+  "segments": [
+    {
+      "src": "./assets/spf2tu_p1.mp4",
+      "startOffset": 0.0,
+      "duration": 186.4167,
+      "sizeBytes": 28950435
+    },
+    {
+      "src": "./assets/spf2tu_p2.mp4",
+      "startOffset": 186.4167,
+      "duration": 309.7667,
+      "sizeBytes": 48047019
+    },
+    {
+      "src": "./assets/spf2tu_p3.mp4",
+      "startOffset": 496.1833,
+      "duration": 200.0333,
+      "sizeBytes": 31153916
+    },
+    {
+      "src": "./assets/spf2tu_p4.mp4",
+      "startOffset": 696.2167,
+      "duration": 179.6,
+      "sizeBytes": 27093230
+    }
+  ],
+  "chapters": [
+    {
+      "time": 0.0,
+      "label": "HARD + Morrigan",
+      "intent": "COIN-IN \u00b7 SELECTING HARD MODE + MORRIGAN"
+    },
+    {
+      "time": 23.92,
+      "label": "Stage 1",
+      "intent": "HARD STAGE 1/9 \u00b7 MORRIGAN \u00b7 2-PLY + LSTM HYBRID"
+    },
+    {
+      "time": 81.87,
+      "label": "Stage 2",
+      "intent": "HARD STAGE 2/9 \u00b7 BUILDING POWER GEMS"
+    },
+    {
+      "time": 138.77,
+      "label": "Stage 3",
+      "intent": "HARD STAGE 3/9 \u00b7 CRASH CHAIN SURGE"
+    },
+    {
+      "time": 186.42,
+      "label": "Stage 4",
+      "intent": "HARD STAGE 4/9 \u00b7 COUNTER-GEM DEFENSE"
+    },
+    {
+      "time": 341.08,
+      "label": "Stage 5",
+      "intent": "HARD STAGE 5/9 \u00b7 HIGH-SPEED PLACEMENT"
+    },
+    {
+      "time": 428.0,
+      "label": "Stage 6",
+      "intent": "HARD STAGE 6/9 \u00b7 CHAIN LOOKAHEAD"
+    },
+    {
+      "time": 496.18,
+      "label": "Stage 7",
+      "intent": "HARD STAGE 7/9 \u00b7 GARBAGE CLEAR"
+    },
+    {
+      "time": 555.05,
+      "label": "Stage 8",
+      "intent": "HARD STAGE 8/9 \u00b7 PRE-BOSS MATCH"
+    },
+    {
+      "time": 780.73,
+      "label": "Final Boss",
+      "intent": "HARD STAGE 9/9 \u00b7 FINAL BOSS MATCH"
+    },
+    {
+      "time": 867.78,
+      "label": "HARD 1CC Clear!",
+      "intent": "HARD MODE 1CC COMPLETE \u00b7 MORRIGAN 9/9 \u00b7 334,210"
+    }
+  ]
+}
