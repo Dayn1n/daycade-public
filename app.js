@@ -4,8 +4,8 @@
 import { SOUNDTRACKS, ShowcaseAudioEngine } from './audio-mixer.js';
 import { XrayVectorOverlay } from './xray-overlay.js';
 
-const ASSET_VER = 'v=7';
-const TITLE_ORDER = ['sf3', 'spf2tu', 'ai-vs-ai'];
+const ASSET_VER = 'v=8';
+const TITLE_ORDER = ['sf3', 'spf2tu', 'ai-vs-ai', 'evo37'];
 
 const TITLES = {
   sf3: {
@@ -105,6 +105,30 @@ const TITLES = {
       { time: 114.0, label: 'Ken vs Ryu', intent: 'AI VS AI · INHUMAN KEN vs TOURNAMENT RYU' },
       { time: 149.0, label: 'Evo #37 15-Parry K.O.', intent: 'LIVE 60HZ · 15/15 DAIGO PARRY + 12-HIT SHIPPU K.O.' },
       { time: 162.5, label: 'Puzzle AI vs AI', intent: 'AI VS AI · HYBRID LSTM vs 2-PLY GRANDMASTER' },
+    ],
+  },
+  evo37: {
+    id: 'evo37',
+    name: "Evo #37 — X-Ray Director's Cut",
+    statsLabel: 'EVO #37 NEURAL PARRY',
+    modelTag: 'sfiii3ws_daigo (660 KB) · Live 60Hz X-Ray + Slow-Mo Breakdown · 1280×720 @ 60Hz',
+    fps: 60,
+    poster: `./assets/daigo_xray_poster.jpg?${ASSET_VER}`,
+    manifestUrl: `./assets/evo37_manifest.json?${ASSET_VER}`,
+    totalDuration: 47.5,
+    preferMatchAudio: true,
+    segments: [
+      { src: `./assets/daigo_xray_cut.mp4?${ASSET_VER}`, startOffset: 0.0, duration: 47.5 },
+    ],
+    stats: [
+      { val: '15 / 15', key: 'Live Neural Parries' },
+      { val: '12 Hits', key: 'Shippu Super Art K.O.' },
+      { val: '0.05 ms', key: '60Hz LSTM Inference' },
+      { val: '660 KB', key: 'Standalone Daigo Brain' },
+    ],
+    chapters: [
+      { time: 0.0, label: 'Live 60Hz X-Ray', intent: 'LIVE 60 FPS X-RAY · 15/15 PARRIES + 12-HIT SHIPPU K.O.' },
+      { time: 13.0, label: 'Slow-Mo + Notepad', intent: '0.35x SLOW-MO X-RAY · HOW WE BUILT 3RD STRIKE TERMINATORS' },
     ],
   },
 };
@@ -319,7 +343,8 @@ class DayCadeShowcaseApp {
   constructor() {
     this.activeTitleId = 'sf3';
     this.activeSegIdx = 0;
-    this.savedTimeByTitle = { sf3: 0, spf2tu: 0, 'ai-vs-ai': 0 };
+    this.savedTimeByTitle = { sf3: 0, spf2tu: 0, 'ai-vs-ai': 0, evo37: 0 };
+    this._savedBgmBeforeVideoMix = null;
     this.preloadedKey = null;
     this.sf3Xray = false;
     this.syncSwap = false;
@@ -874,6 +899,8 @@ class DayCadeShowcaseApp {
         this.switchTitle('spf2tu');
       } else if (e.key === '3') {
         this.switchTitle('ai-vs-ai');
+      } else if (e.key === '4') {
+        this.switchTitle('evo37');
       } else if (e.key === 's' || e.key === 'S') {
         this.audio.cycleTrack();
       } else if (e.key === 'm' || e.key === 'M') {
@@ -1080,8 +1107,24 @@ class DayCadeShowcaseApp {
 
     this._renderTitleMeta();
     this._loadSegment(segIdx, localSec, wasPlaying);
+
+    // Avoid double BGM clash on videos that already carry their own QSound + BGM mix (Evo #37 cut)
+    const nextMeta = TITLES[nextId];
+    if (nextMeta.preferMatchAudio) {
+      if (this.audio.trackId !== 'match-only') {
+        this._savedBgmBeforeVideoMix = this.audio.trackId;
+        this.audio.selectTrack('match-only');
+      }
+    } else if (this._savedBgmBeforeVideoMix && this.audio.trackId === 'match-only') {
+      const restore = this._savedBgmBeforeVideoMix;
+      this._savedBgmBeforeVideoMix = null;
+      this.audio.selectTrack(restore);
+    }
+
     if (nextId === 'sf3' || nextId === 'spf2tu') {
       this.setExplainGame(nextId);
+    } else if (nextId === 'evo37') {
+      this.setExplainGame('sf3');
     }
   }
 
